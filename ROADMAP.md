@@ -17,3 +17,5 @@
 - [x] Judul projek "What I've built so far..." (26 Desember 2026).
 - [x] Mode terang/gelap, pilihan bahasa dirapikan dan diingat (26 Desember 2026).
 - [x] Footer: bendera negara dan jumlah kunjungan (26 Desember 2026).
+- [x] Footer: jumlah orang yang sedang melihat (26 Desember 2026).
+- [x] Sertifikat pelatihan BSSN (26 Desember 2026).

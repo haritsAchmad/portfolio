@@ -84,10 +84,13 @@ const wasTrackedRecently = (storage, path) => {
   }
 }
 
+// Only real visits to the production site are recorded.
+export const shouldTrack = () => ANALYTICS_HOSTS.has(window.location.hostname) && !navigator.webdriver
+
 export const trackPageView = async () => {
   const local = browserStorage('localStorage')
   if (local) forgetLegacyVisitor(local)
-  if (!ANALYTICS_HOSTS.has(window.location.hostname) || navigator.webdriver) return
+  if (!shouldTrack()) return
 
   // Without session storage the view is skipped: there is nowhere to keep the
   // per-visit ID, and no other identifier is used in its place.

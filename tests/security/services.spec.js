@@ -232,10 +232,10 @@ test('image alt text follows the active language', async ({ page }) => {
   }
   const photo = page.locator('#hero img')
   await expect(photo).toHaveAttribute('alt', 'Photo of Harits Achmad Fauzan')
-  await expect(page.locator('#certifications img')).toHaveAttribute('alt', /^BNSP Software Engineer certificate/)
+  await expect(page.locator('#certifications img').first()).toHaveAttribute('alt', /^BNSP Software Engineer certificate/)
   await switchLanguage(page, 'ID')
   await expect(photo).toHaveAttribute('alt', 'Foto Harits Achmad Fauzan')
-  await expect(page.locator('#certifications img')).toHaveAttribute('alt', /^Sertifikat BNSP/)
+  await expect(page.locator('#certifications img').first()).toHaveAttribute('alt', /^Sertifikat BNSP/)
 })
 
 test('each language shows no leftover copy from the other language', async ({ page }) => {

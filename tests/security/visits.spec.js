@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { handleAnalytics } from '../../api/analytics.js'
 import { handleVisits } from '../../api/visits.js'
+import { handlePresence } from '../../api/presence.js'
 import { parseVisits } from '../../src/visits.js'
 
 const database = (rows = []) => {
@@ -46,16 +47,16 @@ test('page views sent from another website are refused before the database', asy
 
 test('totals are summed, sorted, cached, and limited to country codes', async () => {
   const db = database([
-    { country: 'SG', visits: 2 }, { country: null, visits: 40 }, { country: 'ID', visits: '15' },
+    { country: 'SG', visits: 2 }, { country: null, visits: 40 }, { country: 'ID', visits: '15', last: '2026-12-26' },
     { country: 'JP', visits: 2 }, { country: '<b>', visits: 1 },
   ])
   const response = await handleVisits(get(), db.connect)
   expect(response.status).toBe(200)
   expect(await response.json()).toEqual({
     total: 60,
-    countries: [{ code: 'ID', visits: 15 }, { code: 'JP', visits: 2 }, { code: 'SG', visits: 2 }],
+    countries: [{ code: 'ID', visits: 15, last: '2026-12-26' }, { code: 'JP', visits: 2, last: null }, { code: 'SG', visits: 2, last: null }],
   })
-  expect(response.headers.get('cache-control')).toMatch(/s-maxage=3600/)
+  expect(response.headers.get('cache-control')).toMatch(/s-maxage=300\b/)
   // One aggregate query; no per-visit column is read.
   expect(db.calls).toHaveLength(1)
   expect(db.calls[0].text).toMatch(/GROUP BY/)
@@ -82,24 +83,27 @@ test('a missing or failing database gives a generic error that is not cached', a
 test('the footer ignores malformed totals', () => {
   for (const data of [null, {}, { total: 0, countries: [] }, { total: '9', countries: [] }, { total: 9 }]) expect(parseVisits(data)).toBeNull()
   expect(parseVisits({ total: 9, countries: [{ code: 'ID', visits: 3 }, { code: 'x', visits: 1 }, { code: 'SG', visits: -1 }, null] }))
-    .toEqual({ total: 9, countries: [{ code: 'ID', visits: 3 }] })
+    .toEqual({ total: 9, countries: [{ code: 'ID', visits: 3, last: null }] })
+  expect(parseVisits({ total: 1, countries: [{ code: 'ID', visits: 1, last: '26/12/2026 13:05' }] }).countries[0].last).toBeNull()
 })
 
 const showVisits = (page, body) => page.route('**/api/visits', route => route.fulfill({ json: body }))
 
 test('the footer shows flags, names, and totals in the active language', async ({ page }) => {
-  await showVisits(page, { total: 1234, countries: [{ code: 'ID', visits: 1000 }, { code: 'JP', visits: 7 }, { code: 'QQ', visits: 1 }] })
+  await showVisits(page, { total: 1234, countries: [{ code: 'ID', visits: 1000, last: '2026-12-26' }, { code: 'JP', visits: 7 }, { code: 'QQ', visits: 1 }] })
   await page.goto('/')
   const visits = page.locator('.visits')
   await expect(visits).toContainText('1,234 visits so far')
   await expect(visits.getByRole('listitem')).toHaveCount(3)
   await expect(visits).toContainText('Japan')
+  await expect(visits).toContainText('last visit Dec 26, 2026')
   await visits.scrollIntoViewIfNeeded()
   const flag = visits.locator('img[src="/flags/id.svg"]')
   await expect.poll(() => flag.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true)
   await page.getByRole('button', { name: 'ID', exact: true }).click()
   await expect(visits).toContainText('1.234 kunjungan sejauh ini')
   await expect(visits).toContainText('Jepang')
+  await expect(visits).toContainText('terakhir 26 Des 2026')
 })
 
 test('a long country list is shortened', async ({ page }) => {
@@ -115,4 +119,62 @@ test('the footer stays complete when the totals are unavailable', async ({ page 
   await page.goto('/')
   await expect(page.locator('.footer')).toContainText('All rights reserved.')
   await expect(page.locator('.visits')).toHaveCount(0)
+})
+
+const SESSION = '1b2c3d4e-aaaa-bbbb-cccc-1234567890ab'
+const beat = (body, headers = {}) => new Request('http://localhost/api/presence', { method: 'POST', headers, body: JSON.stringify(body) })
+
+test('presence counts the caller plus other active sessions and is never cached', async () => {
+  const db = database([{ others: 2 }])
+  const response = await handlePresence(beat({ session_id: SESSION }), db.connect)
+  expect(await response.json()).toEqual({ active: 3 })
+  expect(response.headers.get('cache-control')).toBe('no-store')
+  // Only an existing record is touched.
+  expect(db.calls[0].text).not.toMatch(/INSERT/)
+})
+
+test('invalid or cross-site presence never reaches the database', async () => {
+  const db = database([{ others: 0 }])
+  for (const body of [null, {}, [], { session_id: 'short' }, { session_id: `${SESSION}'--` }, { session_id: 5 }]) {
+    expect((await handlePresence(beat(body), db.connect)).status).toBe(400)
+  }
+  expect((await handlePresence(beat({ session_id: SESSION }, { 'sec-fetch-site': 'cross-site' }), db.connect)).status).toBe(403)
+  expect((await handlePresence(beat({ session_id: SESSION, pad: 'x'.repeat(3000) }, { 'content-length': '3100' }), db.connect)).status).toBe(413)
+  expect(db.calls).toHaveLength(0)
+  expect((await handlePresence(beat({ session_id: SESSION }), () => null)).status).toBe(503)
+})
+
+test('a visit on the production host shows how many people are viewing', async ({ page }) => {
+  // The production address is answered entirely by the local build.
+  const order = []
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }))
+  await page.route('https://portfolio-pied-ten-84.vercel.app/**', async route => {
+    const url = new URL(route.request().url())
+    if (url.pathname.startsWith('/api/')) {
+      order.push(url.pathname)
+      if (url.pathname === '/api/visits') return route.fulfill({ json: { total: 5, countries: [] } })
+      if (url.pathname === '/api/presence') return route.fulfill({ json: { active: 3 } })
+      return route.fulfill({ status: 204, body: '' })
+    }
+    const local = await page.request.get(`http://127.0.0.1:4173${url.pathname}`)
+    return route.fulfill({ response: local })
+  })
+  await page.goto('https://portfolio-pied-ten-84.vercel.app/')
+  await expect(page.locator('.visits')).toContainText('3 viewing right now')
+  expect(order.indexOf('/api/presence')).toBeGreaterThan(order.indexOf('/api/analytics'))
+  expect(order.filter(path => path === '/api/presence')).toHaveLength(1)
+})
+
+test('both certificates are listed, with the training labelled as training', async ({ page }) => {
+  await page.goto('/')
+  const cards = page.locator('.certificate-card')
+  await expect(cards).toHaveCount(2)
+  await expect(cards.nth(1)).toContainText('Training Certificate')
+  await expect(cards.nth(1)).toContainText('20 training hours')
+  for (const link of await cards.locator('.certificate-button.primary').all()) {
+    const response = await page.request.get(await link.getAttribute('href'))
+    expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
+  }
+  await page.getByRole('button', { name: 'ID', exact: true }).click()
+  await expect(cards.nth(1)).toContainText('Badan Siber dan Sandi Negara')
 })

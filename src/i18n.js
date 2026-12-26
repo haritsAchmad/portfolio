@@ -97,10 +97,10 @@ const messages = {
       }
     },
     footer: { rights: "All rights reserved.", built: "Crafted with Vue 3 & Vite", links: "Profiles and contact" },
-    visits: { title: "Visits", total: "visits so far", more: "more countries", note: "Countries have been recorded since late December 2026, so they do not add up to the total." },
+    visits: { title: "Visits", total: "visits so far", now: "viewing right now", last: "last visit", more: "more countries", note: "Countries have been recorded since late December 2026, so they do not add up to the total." },
     privacy: {
       title: "Privacy",
-      analytics: "To understand how this site is used, it records page views: the page path, the domain of the site that linked here (not the full address), your browser's primary language, whether you are on a phone or a computer, and your country. The hosting provider estimates the country from your IP address; the IP address is not stored with the record. The footer shows only the total number of visits and the total per country. A random ID is kept in your browser only for the current visit, so one visit is not counted twice. This analytics uses no permanent visitor ID, no cookies, and no name or email address.",
+      analytics: "To understand how this site is used, it records page views: the page path, the domain of the site that linked here (not the full address), your browser's primary language, whether you are on a phone or a computer, and your country. The hosting provider estimates the country from your IP address; the IP address is not stored with the record. The footer shows only the total number of visits, the total and latest visit date per country, and how many people are viewing now. A random ID is kept in your browser only for the current visit, so one visit is not counted twice. While the page is open, its record is updated about once a minute with the time, to count how many people are viewing the site now. This analytics uses no permanent visitor ID, no cookies, and no name or email address.",
       form: "Messages sent through the contact form are delivered to my email by Web3Forms.",
       providers: "The site is hosted on Vercel, which also provides Vercel Web Analytics. Page-view records are stored in a Neon database, and fonts are loaded from Google Fonts. These services receive your IP address as part of normal web requests.",
       retention: "Page-view records are not yet deleted automatically."
@@ -183,10 +183,10 @@ const messages = {
       }
     },
     footer: { rights: "Hak cipta dilindungi.", built: "Dibuat dengan Vue 3 & Vite", links: "Profil dan kontak" },
-    visits: { title: "Kunjungan", total: "kunjungan sejauh ini", more: "negara lain", note: "Negara baru dicatat sejak akhir Desember 2026, jadi jumlahnya tidak sama dengan total." },
+    visits: { title: "Kunjungan", total: "kunjungan sejauh ini", now: "sedang melihat sekarang", last: "terakhir", more: "negara lain", note: "Negara baru dicatat sejak akhir Desember 2026, jadi jumlahnya tidak sama dengan total." },
     privacy: {
       title: "Privasi",
-      analytics: "Untuk memahami cara situs ini digunakan, situs mencatat kunjungan halaman: path halaman, domain situs yang menautkan ke sini (bukan alamat lengkapnya), bahasa utama browser Anda, apakah Anda memakai ponsel atau komputer, dan negara Anda. Negara diperkirakan oleh penyedia hosting dari alamat IP Anda; alamat IP-nya tidak disimpan dalam catatan ini. Footer hanya menampilkan total kunjungan dan total per negara. Sebuah ID acak disimpan di browser Anda hanya selama kunjungan ini, agar satu kunjungan tidak terhitung dua kali. Analytics ini tidak memakai ID pengunjung permanen, cookie, maupun nama atau alamat email.",
+      analytics: "Untuk memahami cara situs ini digunakan, situs mencatat kunjungan halaman: path halaman, domain situs yang menautkan ke sini (bukan alamat lengkapnya), bahasa utama browser Anda, apakah Anda memakai ponsel atau komputer, dan negara Anda. Negara diperkirakan oleh penyedia hosting dari alamat IP Anda; alamat IP-nya tidak disimpan dalam catatan ini. Footer hanya menampilkan total kunjungan, total dan tanggal kunjungan terakhir per negara, dan jumlah yang sedang melihat. Sebuah ID acak disimpan di browser Anda hanya selama kunjungan ini, agar satu kunjungan tidak terhitung dua kali. Selama halaman terbuka, catatannya diperbarui sekitar sekali semenit dengan waktu saat itu, untuk menghitung berapa orang yang sedang melihat situs ini. Analytics ini tidak memakai ID pengunjung permanen, cookie, maupun nama atau alamat email.",
       form: "Pesan yang dikirim lewat formulir kontak diteruskan ke email saya oleh Web3Forms.",
       providers: "Situs ini di-hosting di Vercel, yang juga menyediakan Vercel Web Analytics. Catatan kunjungan disimpan di database Neon, dan font dimuat dari Google Fonts. Layanan-layanan ini menerima alamat IP Anda sebagai bagian dari permintaan web biasa.",
       retention: "Catatan kunjungan belum dihapus otomatis."

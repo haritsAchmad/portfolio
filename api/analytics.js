@@ -9,11 +9,12 @@ import { neon } from '@neondatabase/serverless'
 //   session_id  a random per-browser-session ID, or NULL
 //   referrer    the referring site's origin only, or NULL
 //   metadata    { device: 'mobile' | 'desktop', language: primary code,
-//                 country: two-letter code from Vercel, never from the client }
+//                 country: two-letter code from Vercel, never from the client,
+//                 seen: last time the page was open, from api/presence.js }
 
 export const MAX_BODY_BYTES = 2048
 const MAX_PATH_LENGTH = 255
-const SESSION_PATTERN = /^[A-Za-z0-9-]{8,64}$/
+export const SESSION_PATTERN = /^[A-Za-z0-9-]{8,64}$/
 const LANGUAGE_PATTERN = /^[a-z]{2,3}$/
 const COUNTRY_PATTERN = /^[A-Z]{2}$/
 // The totals are public (api/visits.js), so inflating them is made harder
@@ -68,7 +69,7 @@ export const countryOf = (headers) => {
 }
 
 // Browsers send this header themselves; a page on another site cannot change it.
-const isCrossSite = (headers) => !['same-origin', null].includes(headers.get('sec-fetch-site'))
+export const isCrossSite = (headers) => !['same-origin', null].includes(headers.get('sec-fetch-site'))
 
 // handleAnalytics validates before touching the database. connect returns a
 // Neon-style tagged-template client, or null when no database is configured.

@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "../i18n";
-import { countryName, fetchVisits, flagUrl } from "../visits";
+import { activeViewers } from "../presence";
+import { countryName, fetchVisits, flagUrl, formatDay } from "../visits";
 
 const VISIBLE_COUNTRIES = 12;
 
@@ -22,6 +23,10 @@ onMounted(async () => {
   <!-- Shown only when the totals are available; the footer works without them. -->
   <section v-if="visits" class="visits" :aria-label="t('visits.title')">
     <p class="visits-total"><strong>{{ formatNumber(visits.total) }}</strong> {{ t("visits.total") }}</p>
+    <p v-if="activeViewers" class="visits-now">
+      <span class="visits-dot" aria-hidden="true"></span>
+      <strong>{{ formatNumber(activeViewers) }}</strong> {{ t("visits.now") }}
+    </p>
     <ul v-if="countries.length" class="visits-countries">
       <li v-for="country in countries" :key="country.code">
         <img
@@ -35,6 +40,7 @@ onMounted(async () => {
         />
         <span>{{ countryName(country.code, locale) }}</span>
         <strong>{{ formatNumber(country.visits) }}</strong>
+        <span v-if="country.last" class="visits-last">{{ t("visits.last") }} {{ formatDay(country.last, locale) }}</span>
       </li>
       <li v-if="hiddenCount > 0">+{{ hiddenCount }} {{ t("visits.more") }}</li>
     </ul>
@@ -58,8 +64,27 @@ onMounted(async () => {
   color: var(--text-primary);
 }
 
+.visits-total {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
 .visits-total strong {
   font-size: 1.25rem;
+}
+
+.visits-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.visits-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-public);
 }
 
 .visits-countries {
@@ -81,6 +106,7 @@ onMounted(async () => {
   box-shadow: 0 0 0 1px var(--border-strong);
 }
 
+.visits-last,
 .visits-note {
   font-size: 0.78rem;
   color: var(--text-muted);

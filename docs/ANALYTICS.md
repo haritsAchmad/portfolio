@@ -22,7 +22,7 @@ Skema `public.analytics_events` (diperiksa langsung di Neon, project `harits-por
 | `visitor_id` | `character varying` | ya | — | Selalu `NULL` untuk data baru. Baris lama (sebelum November 2026) bisa berisi ID permanen dari versi lama; panduan ini sengaja tidak memakainya. |
 | `session_id` | `character varying` | ya | — | ID acak per **tab browser** (disimpan di `sessionStorage`), atau `NULL`. |
 | `referrer` | `text` | ya | — | Origin situs asal, misalnya `https://www.google.com`, atau `NULL`. Baris lama bisa berisi URL lengkap. |
-| `metadata` | `jsonb` | ya | `'{}'::jsonb` | `{"device": "mobile" atau "desktop", "language": "id", "country": "ID"}`. `country` diisi server dari header Vercel `x-vercel-ip-country` (perkiraan dari IP; IP-nya tidak disimpan) dan baru ada sejak akhir Desember 2026. |
+| `metadata` | `jsonb` | ya | `'{}'::jsonb` | `{"device": "mobile" atau "desktop", "language": "id", "country": "ID"}`. `country` diisi server dari header Vercel `x-vercel-ip-country` (perkiraan dari IP; IP-nya tidak disimpan) dan baru ada sejak akhir Desember 2026. `seen` adalah waktu terakhir (detik Unix) halaman itu masih terbuka, diperbarui sekitar sekali semenit oleh `/api/presence`. |
 | `created_at` | `timestamp with time zone` | ya | `now()` | Waktu baris disimpan. Kode tidak mengisinya; nilainya berasal dari default `now()`. |
 
 Kode (`api/analytics.js`) hanya mengisi `event_name`, `path`, `visitor_id`, `session_id`, `referrer`, dan `metadata`. Karena `created_at` boleh `NULL`, query berbasis waktu di bawah tidak menghitung baris tanpa waktu secara diam-diam: query 3 dan bagian filter periode mengabaikannya, sedangkan query 6 menampilkan jumlahnya secara terpisah.
@@ -180,7 +180,7 @@ GROUP BY 1
 ORDER BY page_views DESC, negara;
 ```
 
-Total dan angka per negara ini juga tampil di footer situs lewat `/api/visits` (`api/visits.js`). Hasilnya disimpan di cache Vercel selama satu jam, jadi footer bisa sedikit tertinggal.
+Total, angka per negara, dan tanggal kunjungan terakhirnya (WIB, tanpa jam) juga tampil di footer situs lewat `/api/visits` (`api/visits.js`). Hasilnya disimpan di cache Vercel sekitar lima menit, jadi footer bisa sedikit tertinggal. "Sedang melihat sekarang" datang dari `/api/presence` (`api/presence.js`): sesi yang terlihat dalam 130 detik terakhir, tanpa cache. Selama ada tab yang terbuka dan terlihat, compute Neon tidak sempat tidur.
 
 ### Membatasi query 1, 2, 4, 5 ke periode tertentu (opsional)
 

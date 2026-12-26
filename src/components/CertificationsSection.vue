@@ -1,27 +1,17 @@
-﻿<script setup>
+<script setup>
 import { computed } from "vue";
 import { useI18n } from "../i18n";
+import { certificates } from "../data/certificates";
+
 const { locale } = useI18n();
-const pdfUrl = encodeURI("/Sertifikat Kompetensi BNSP Software Engineer Harits Achmad Fauzan.pdf");
 const copy = computed(() => locale.value === "en" ? {
-  title: "Professional Certification", subtitle: "Formal recognition of my software engineering competencies.",
-  badge: "BNSP · Certificate of Competence", qualification: "Software Engineer",
-  issuer: "Issued by LSP Vokasi IPB on behalf of BNSP.",
-  issued: "Issued", date: "29 September 2025", validity: "Validity", duration: "3 years from issue date",
-  scope: "Competency areas", skills: ["Software requirements identification & analysis", "Requirements documentation & specifications", "Software structure & user interface design"],
-  detail: "Covers 6 competency units, listed in the original certificate.",
-  view: "View certificate (PDF)", download: "Download PDF", hint: "Opens in a new tab · 2 pages",
-  alt: "BNSP Software Engineer certificate issued to Harits Achmad Fauzan"
+  title: "Certification & Training", subtitle: "Formal recognition of my software engineering competencies, and training I have completed.",
+  view: "View certificate (PDF)", download: "Download PDF", hint: "Opens in a new tab · 2 pages"
 } : {
-  title: "Sertifikasi Profesional", subtitle: "Pengakuan kompetensi profesional dalam pengembangan perangkat lunak.",
-  badge: "BNSP · Sertifikat Kompetensi", qualification: "Pengembang Perangkat Lunak",
-  issuer: "Diterbitkan oleh LSP Vokasi IPB atas nama BNSP.",
-  issued: "Diterbitkan", date: "29 September 2025", validity: "Masa berlaku", duration: "3 tahun sejak diterbitkan",
-  scope: "Bidang kompetensi", skills: ["Identifikasi & analisis kebutuhan perangkat lunak", "Dokumentasi & spesifikasi kebutuhan", "Perancangan struktur perangkat lunak & UI"],
-  detail: "Mencakup 6 unit kompetensi yang tercantum pada sertifikat asli.",
-  view: "Lihat sertifikat (PDF)", download: "Unduh PDF", hint: "Dibuka di tab baru · 2 halaman",
-  alt: "Sertifikat BNSP Software Engineer atas nama Harits Achmad Fauzan"
+  title: "Sertifikasi & Pelatihan", subtitle: "Pengakuan kompetensi dalam pengembangan perangkat lunak, dan pelatihan yang sudah saya ikuti.",
+  view: "Lihat sertifikat (PDF)", download: "Unduh PDF", hint: "Dibuka di tab baru · 2 halaman"
 });
+const items = computed(() => certificates.map(({ key, pdf, image, ...text }) => ({ key, pdf: encodeURI(pdf), image, ...text[locale.value] })));
 </script>
 
 <template>
@@ -29,35 +19,37 @@ const copy = computed(() => locale.value === "en" ? {
     <div class="container">
       <h2 id="certifications-title" class="section-title">{{ copy.title }}</h2>
       <p class="section-subtitle">{{ copy.subtitle }}</p>
-      <article class="certificate-card glass">
-        <a class="certificate-preview" :href="pdfUrl" target="_blank" rel="noopener noreferrer" :aria-label="`${copy.view} — ${copy.hint}`">
-          <img src="/bnsp-software-engineer-preview.webp" :alt="copy.alt" width="760" height="1073" loading="lazy" decoding="async" />
-        </a>
-        <div class="certificate-content">
-          <p class="certificate-badge">{{ copy.badge }}</p>
-          <h3>Software Engineer</h3>
-          <p v-if="locale === 'id'" class="certificate-qualification">{{ copy.qualification }}</p>
-          <p class="certificate-issuer">{{ copy.issuer }}</p>
-          <dl class="certificate-meta">
-            <div><dt>{{ copy.issued }}</dt><dd>{{ copy.date }}</dd></div>
-            <div><dt>{{ copy.validity }}</dt><dd>{{ copy.duration }}</dd></div>
-          </dl>
-          <h4>{{ copy.scope }}</h4>
-          <ul class="certificate-skills"><li v-for="skill in copy.skills" :key="skill">{{ skill }}</li></ul>
-          <p class="certificate-detail">{{ copy.detail }}</p>
-          <div class="certificate-actions">
-            <a class="certificate-button primary" :href="pdfUrl" target="_blank" rel="noopener noreferrer" aria-describedby="certificate-link-hint">{{ copy.view }} <span aria-hidden="true">↗</span></a>
-            <a class="certificate-button" :href="pdfUrl" download>{{ copy.download }} <span aria-hidden="true">↓</span></a>
+      <div class="certificate-list">
+        <article v-for="item in items" :key="item.key" class="certificate-card glass" :data-certificate="item.key">
+          <a class="certificate-preview" :href="item.pdf" target="_blank" rel="noopener noreferrer" :aria-label="`${item.name}: ${copy.view} — ${copy.hint}`">
+            <img :src="item.image.src" :alt="item.alt" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" />
+          </a>
+          <div class="certificate-content">
+            <p class="certificate-badge">{{ item.badge }}</p>
+            <h3>{{ item.name }}</h3>
+            <p v-if="item.subtitle" class="certificate-qualification">{{ item.subtitle }}</p>
+            <p class="certificate-issuer">{{ item.issuer }}</p>
+            <dl class="certificate-meta">
+              <div v-for="[label, value] in item.facts" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+            </dl>
+            <h4>{{ item.scope }}</h4>
+            <ul class="certificate-skills"><li v-for="skill in item.items" :key="skill">{{ skill }}</li></ul>
+            <p v-if="item.detail" class="certificate-detail">{{ item.detail }}</p>
+            <div class="certificate-actions">
+              <a class="certificate-button primary" :href="item.pdf" target="_blank" rel="noopener noreferrer" :aria-describedby="`certificate-${item.key}-hint`">{{ copy.view }} <span aria-hidden="true">↗</span></a>
+              <a class="certificate-button" :href="item.pdf" download>{{ copy.download }} <span aria-hidden="true">↓</span></a>
+            </div>
+            <p :id="`certificate-${item.key}-hint`" class="certificate-detail">{{ copy.hint }}</p>
           </div>
-          <p id="certificate-link-hint" class="certificate-detail">{{ copy.hint }}</p>
-        </div>
-      </article>
+        </article>
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
 #certifications { scroll-margin-top: 90px; }
+.certificate-list { display: grid; gap: 2rem; }
 .certificate-card { display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); gap: 3rem; padding: 2.5rem; border-radius: 20px; align-items: center; }
 .certificate-preview { display: block; padding: 12px; background: var(--surface-soft); border: 1px solid var(--border-glass); border-radius: 12px; }
 .certificate-preview img { display: block; width: 100%; height: auto; border-radius: 4px; }
