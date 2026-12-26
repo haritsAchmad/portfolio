@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0b1020" />
+    <meta name="theme-color" content="#0b0f19" />
+    <!-- Sets the theme before the first paint; src/theme.js takes over from there. -->
+    <script>
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("portfolio_theme"); } catch (error) {}
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- English is the default language; src/i18n.js swaps title and description when the visitor switches to Indonesian. -->
     <title>Harits Achmad Fauzan | Software Developer</title>

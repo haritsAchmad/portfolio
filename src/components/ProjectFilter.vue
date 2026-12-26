@@ -46,7 +46,7 @@ const filters = computed(() => [
   gap: 0.75rem;
   margin-bottom: 3rem;
   padding: 0.35rem;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-soft);
   border: 1px solid var(--border-glass);
   border-radius: 12px;
   max-width: fit-content;
@@ -69,13 +69,13 @@ const filters = computed(() => [
 
 .filter-btn:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-soft);
 }
 
 .filter-btn.active {
-  color: #fff;
+  color: var(--text-primary);
   background: var(--bg-secondary);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px var(--shadow-strong);
   border: 1px solid var(--border-glass);
 }
 </style>

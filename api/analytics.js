@@ -8,12 +8,18 @@ import { neon } from '@neondatabase/serverless'
 //   visitor_id  always NULL (column kept for schema compatibility)
 //   session_id  a random per-browser-session ID, or NULL
 //   referrer    the referring site's origin only, or NULL
-//   metadata    { device: 'mobile' | 'desktop', language: primary code }
+//   metadata    { device: 'mobile' | 'desktop', language: primary code,
+//                 country: two-letter code from Vercel, never from the client }
 
 export const MAX_BODY_BYTES = 2048
 const MAX_PATH_LENGTH = 255
 const SESSION_PATTERN = /^[A-Za-z0-9-]{8,64}$/
 const LANGUAGE_PATTERN = /^[a-z]{2,3}$/
+const COUNTRY_PATTERN = /^[A-Z]{2}$/
+// The totals are public (api/visits.js), so inflating them is made harder
+// without storing an IP address: a session counts once per page in 30 minutes,
+// and the whole site stores at most this many page views per minute.
+export const MAX_VIEWS_PER_MINUTE = 60
 const DEVICES = new Set(['mobile', 'desktop'])
 
 const invalid = () => Response.json({ error: 'Invalid analytics event.' }, { status: 400 })
@@ -54,6 +60,16 @@ export const sanitizeEvent = (body) => {
   }
 }
 
+// The country Vercel derives from the visitor's IP address. The address itself
+// is never read or stored.
+export const countryOf = (headers) => {
+  const country = headers.get('x-vercel-ip-country') ?? ''
+  return COUNTRY_PATTERN.test(country) ? country : null
+}
+
+// Browsers send this header themselves; a page on another site cannot change it.
+const isCrossSite = (headers) => !['same-origin', null].includes(headers.get('sec-fetch-site'))
+
 // handleAnalytics validates before touching the database. connect returns a
 // Neon-style tagged-template client, or null when no database is configured.
 export async function handleAnalytics(request, connect) {
@@ -71,6 +87,11 @@ export async function handleAnalytics(request, connect) {
     }
     const event = sanitizeEvent(body)
     if (!event) return invalid()
+    if (isCrossSite(request.headers)) {
+      return Response.json({ error: 'Cross-site analytics events are not accepted.' }, { status: 403 })
+    }
+    const country = countryOf(request.headers)
+    if (country) event.metadata.country = country
 
     const sql = connect()
     if (!sql) {
@@ -85,13 +106,22 @@ export async function handleAnalytics(request, connect) {
         session_id,
         referrer,
         metadata
-      ) VALUES (
-        ${event.eventName},
-        ${event.path},
-        ${event.visitorId},
-        ${event.sessionId},
-        ${event.referrer},
+      )
+      SELECT
+        ${event.eventName}::text,
+        ${event.path}::text,
+        ${event.visitorId}::text,
+        ${event.sessionId}::text,
+        ${event.referrer}::text,
         ${JSON.stringify(event.metadata)}::jsonb
+      WHERE (
+        SELECT count(*) FROM analytics_events WHERE created_at > now() - interval '1 minute'
+      ) < ${MAX_VIEWS_PER_MINUTE}::int
+      AND NOT EXISTS (
+        SELECT 1 FROM analytics_events
+        WHERE session_id = ${event.sessionId}::text
+          AND path = ${event.path}::text
+          AND created_at > now() - interval '30 minutes'
       )
     `
 

@@ -62,7 +62,7 @@ const steps = computed(() => processSteps.map((step) => step[locale.value]));
   margin-bottom: 1rem;
   border-radius: 50%;
   background: rgba(99, 102, 241, 0.15);
-  color: #a5b4fc;
+  color: var(--accent-text);
   font-weight: 800;
 }
 

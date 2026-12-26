@@ -1,19 +1,25 @@
 <script setup>
+import { computed } from "vue";
 import { useI18n } from "../i18n";
+import { specs } from "../data/specs";
 
-const { t } = useI18n();
+const { locale, t } = useI18n();
 
-defineProps({
+const props = defineProps({
   project: {
     type: Object,
     required: true
   }
 });
+
+const specRows = computed(() =>
+  Object.entries(specs[props.project.id] ?? {}).map(([key, text]) => ({ key, text: text[locale.value] }))
+);
 </script>
 
 <template>
   <!-- Anchor target for service evidence links (ServicesSection). -->
-  <div :id="`project-${project.id}`" class="project-card glass" :class="project.colorClass" tabindex="-1">
+  <div :id="`project-${project.id}`" class="project-card glass" :class="project.colorClass" :style="{ '--badge': project.badgeColor }" tabindex="-1">
     <div
       class="card-glow"
       :style="{
@@ -26,7 +32,6 @@ defineProps({
         <span
           class="badge category-badge"
           :style="{
-            color: project.badgeColor,
             border: `1px solid ${project.badgeColor}30`,
             background: `${project.badgeColor}0d`
           }"
@@ -38,6 +43,7 @@ defineProps({
         </span>
       </div>
       <h3 class="project-title">{{ project.title }}</h3>
+      <p class="project-kind" :data-kind="project.kind">{{ t(`projects.kind.${project.kind}`) }}</p>
       <p class="project-role"><strong>{{ project.role }}</strong></p>
       <p v-if="project.status" class="project-status">{{ project.status }}</p>
     </div>
@@ -53,7 +59,7 @@ defineProps({
             :key="idx"
             class="feature-item"
           >
-            <span class="check-icon" :style="{ color: project.badgeColor }">✓</span>
+            <span class="check-icon">✓</span>
             {{ feature }}
           </li>
         </ul>
@@ -68,22 +74,29 @@ defineProps({
     </div>
 
     <div class="card-footer">
+      <details v-if="specRows.length" class="project-specs">
+        <summary>{{ t("projects.specs.title") }}</summary>
+        <dl>
+          <div v-for="row in specRows" :key="row.key">
+            <dt>{{ t(`projects.specs.${row.key}`) }}</dt>
+            <dd>{{ row.text }}</dd>
+          </div>
+        </dl>
+      </details>
       <div class="tech-tags">
         <span v-for="tech in project.techStack" :key="tech" class="tech-tag">
           {{ tech }}
         </span>
       </div>
 
-      <a
-        v-if="project.repositoryUrl"
-        class="project-link"
-        :href="project.repositoryUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {{ t("projects.repository") }}
-        <span aria-hidden="true">↗</span>
-      </a>
+      <div v-if="project.siteUrl || project.repositoryUrl" class="project-links">
+        <a v-if="project.siteUrl" class="project-link" :href="project.siteUrl" target="_blank" rel="noopener noreferrer">
+          {{ t("projects.site") }} <span aria-hidden="true">↗</span>
+        </a>
+        <a v-if="project.repositoryUrl" class="project-link" :href="project.repositoryUrl" target="_blank" rel="noopener noreferrer">
+          {{ t("projects.repository") }} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </div>
 </template>
@@ -102,7 +115,7 @@ defineProps({
 }
 
 .project-card:focus-visible {
-  outline: 3px solid #a5b4fc;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -118,24 +131,24 @@ defineProps({
 
 .project-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 30px var(--shadow-strong);
 }
 
 .project-card.glow-legacy:hover {
-  box-shadow: 0 10px 30px -10px rgba(239, 68, 68, 0.15), 0 12px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(239, 68, 68, 0.15), 0 12px 30px var(--shadow-strong);
 }
 
 .project-card.glow-modern:hover {
-  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.2), 0 12px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.2), 0 12px 30px var(--shadow-strong);
 }
 
 .project-card.glow-ai:hover {
-  box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.2), 0 12px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.2), 0 12px 30px var(--shadow-strong);
 }
 
 .project-card.glow-public:hover {
-  box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15), 0 12px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15), 0 12px 30px var(--shadow-strong);
 }
 
 .card-header {
@@ -152,8 +165,36 @@ defineProps({
   margin-bottom: 1rem;
 }
 
+/* Darkened in the light theme, where the raw category colours are too pale. */
+.category-badge,
+.check-icon {
+  color: var(--badge);
+}
+
+:root[data-theme="light"] .category-badge,
+:root[data-theme="light"] .check-icon {
+  color: color-mix(in srgb, var(--badge) 60%, #000);
+}
+
+.project-kind {
+  width: fit-content;
+  margin: 0.35rem 0 0.6rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
 .tech-badge {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-soft);
   color: var(--text-primary);
   border: 1px solid var(--border-glass);
   text-align: right;
@@ -236,7 +277,7 @@ defineProps({
 
 .impact-section {
   padding-left: 1rem;
-  background: rgba(255, 255, 255, 0.01);
+  background: var(--surface-soft);
   padding-top: 0.25rem;
   padding-bottom: 0.25rem;
 }
@@ -255,6 +296,36 @@ defineProps({
   padding-top: 1.5rem;
 }
 
+.project-specs {
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.project-specs summary {
+  width: fit-content;
+  padding: 0.25rem 0;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.project-specs dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.project-specs dt {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.project-specs dd {
+  line-height: 1.5;
+}
+
 .tech-tags {
   display: flex;
   flex-wrap: wrap;
@@ -266,7 +337,7 @@ defineProps({
   font-weight: 600;
   padding: 0.3rem 0.6rem;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-soft);
   color: var(--text-secondary);
   border: 1px solid var(--border-glass);
 }

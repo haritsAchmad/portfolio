@@ -1,6 +1,13 @@
 import { computed, ref } from "vue";
+import { readPreference, savePreference } from "./preferences";
 
-const locale = ref("en");
+const LANGUAGE_KEY = "portfolio_language";
+export const LOCALES = [
+  { code: "en", name: "English" },
+  { code: "id", name: "Bahasa Indonesia" }
+];
+
+const locale = ref(readPreference(LANGUAGE_KEY) === "id" ? "id" : "en");
 
 const messages = {
   en: {
@@ -10,7 +17,7 @@ const messages = {
     },
     nav: {
       home: "Home", projects: "Projects", services: "Services", experience: "Experience", certifications: "Certifications", contact: "Contact", cv: "Download CV",
-      main: "Main navigation", menuOpen: "Open navigation menu", menuClose: "Close navigation menu", language: "Language", skip: "Skip to main content"
+      main: "Main navigation", menuOpen: "Open navigation menu", menuClose: "Close navigation menu", language: "Language", themeLight: "Switch to light theme", themeDark: "Switch to dark theme", skip: "Skip to main content"
     },
     hero: {
       badge: "Open to full-time roles & freelance projects",
@@ -26,13 +33,15 @@ const messages = {
       github: "GitHub"
     },
     projects: {
-      title: "Selected Projects",
-      subtitle: "A selection of internal tools, backend APIs, business systems, AI experiments, and web applications I have built or contributed to.",
+      title: "What I've built so far...",
+      subtitle: "Office projects I contributed to as part of my job, and personal projects I build on my own.",
       contribution: "Key contributions",
       result: "Outcome:",
       repository: "View repository",
-      kind: { professional: "Professional project", personal: "Personal project", academic: "Academic project" },
-      filters: { all: "All Projects", internal: "Internal Tools", ai: "AI Experiments", business: "Business Systems", legacy: "Legacy Modernization", gis: "GIS & Public Web" }
+      site: "Open the site",
+      specs: { title: "Stack & compatibility", stack: "Stack", platform: "Runs on", hardware: "Hardware", needs: "Needs" },
+      kind: { professional: "Office project", personal: "Personal project", academic: "Academic project" },
+      filters: { all: "All Projects", internal: "Tools", ai: "AI Experiments", business: "Business Systems", legacy: "Legacy Modernization", gis: "GIS & Public Web" }
     },
     services: {
       title: "IT Services",
@@ -67,8 +76,7 @@ const messages = {
       profile: "Education & Profile",
       bio: "I am a software engineer and backend web developer with professional experience building and maintaining business applications using Go, PHP, Symfony, PostgreSQL, JavaScript, and modern web frameworks. I digitalize business workflows, develop HR information systems, debug production issues, and build maintainable backend solutions.",
       skills: "Core Technical Skills",
-      experience: "Professional Experience",
-      present: "Present",
+      experience: "My work experience, so far...",
       degree: "Bachelor of Applied Computer Science",
       learning: "Learning"
     },
@@ -88,10 +96,11 @@ const messages = {
         failed: "Sorry, something went wrong while sending your message. Please try again or email me directly."
       }
     },
-    footer: { rights: "All rights reserved.", built: "Crafted with Vue 3 & Vite" },
+    footer: { rights: "All rights reserved.", built: "Crafted with Vue 3 & Vite", links: "Profiles and contact" },
+    visits: { title: "Visits", total: "visits so far", more: "more countries", note: "Countries have been recorded since late December 2026, so they do not add up to the total." },
     privacy: {
       title: "Privacy",
-      analytics: "To understand how this site is used, it records page views: the page path, the domain of the site that linked here (not the full address), your browser's primary language, and whether you are on a phone or a computer. A random ID is kept in your browser only for the current visit, so one visit is not counted twice. This analytics uses no permanent visitor ID, no cookies, and no name or email address.",
+      analytics: "To understand how this site is used, it records page views: the page path, the domain of the site that linked here (not the full address), your browser's primary language, whether you are on a phone or a computer, and your country. The hosting provider estimates the country from your IP address; the IP address is not stored with the record. The footer shows only the total number of visits and the total per country. A random ID is kept in your browser only for the current visit, so one visit is not counted twice. This analytics uses no permanent visitor ID, no cookies, and no name or email address.",
       form: "Messages sent through the contact form are delivered to my email by Web3Forms.",
       providers: "The site is hosted on Vercel, which also provides Vercel Web Analytics. Page-view records are stored in a Neon database, and fonts are loaded from Google Fonts. These services receive your IP address as part of normal web requests.",
       retention: "Page-view records are not yet deleted automatically."
@@ -104,7 +113,7 @@ const messages = {
     },
     nav: {
       home: "Beranda", projects: "Proyek", services: "Layanan", experience: "Pengalaman", certifications: "Sertifikasi", contact: "Kontak", cv: "Unduh CV",
-      main: "Navigasi utama", menuOpen: "Buka menu navigasi", menuClose: "Tutup menu navigasi", language: "Bahasa", skip: "Lewati ke konten utama"
+      main: "Navigasi utama", menuOpen: "Buka menu navigasi", menuClose: "Tutup menu navigasi", language: "Bahasa", themeLight: "Ganti ke tema terang", themeDark: "Ganti ke tema gelap", skip: "Lewati ke konten utama"
     },
     hero: {
       badge: "Terbuka untuk posisi full-time & proyek freelance",
@@ -116,11 +125,12 @@ const messages = {
       projects: "Lihat Karya Saya", services: "Jelajahi Layanan IT", photoAlt: "Foto Harits Achmad Fauzan", cv: "Unduh CV (PDF)", github: "GitHub"
     },
     projects: {
-      title: "Proyek Pilihan",
-      subtitle: "Pilihan internal tools, backend API, sistem bisnis, eksperimen AI, dan aplikasi web yang pernah atau sedang saya kembangkan.",
-      contribution: "Kontribusi utama", result: "Hasil:", repository: "Lihat repository",
-      kind: { professional: "Proyek profesional", personal: "Proyek pribadi", academic: "Proyek akademik" },
-      filters: { all: "Semua Proyek", internal: "Internal Tools", ai: "Eksperimen AI", business: "Sistem Bisnis", legacy: "Modernisasi Legacy", gis: "GIS & Web Publik" }
+      title: "Yang sudah saya bangun sejauh ini...",
+      subtitle: "Proyek kantor yang saya kerjakan sebagai bagian dari pekerjaan, dan proyek mandiri yang saya buat sendiri.",
+      contribution: "Kontribusi utama", result: "Hasil:", repository: "Lihat repository", site: "Buka situsnya",
+      specs: { title: "Stack & kompatibilitas", stack: "Stack", platform: "Berjalan di", hardware: "Perangkat", needs: "Kebutuhan" },
+      kind: { professional: "Proyek kantor", personal: "Proyek mandiri", academic: "Proyek akademik" },
+      filters: { all: "Semua Proyek", internal: "Alat", ai: "Eksperimen AI", business: "Sistem Bisnis", legacy: "Modernisasi Legacy", gis: "GIS & Web Publik" }
     },
     services: {
       title: "Layanan IT",
@@ -154,7 +164,7 @@ const messages = {
       subtitle: "Ringkasan pengalaman profesional, pendidikan, dan kemampuan teknis dalam pengembangan sistem internal, API, dan aplikasi web.",
       profile: "Pendidikan & Profil",
       bio: "Saya adalah Software Engineer dan Backend Web Developer dengan pengalaman profesional mengembangkan serta memelihara aplikasi bisnis menggunakan Go, PHP, Symfony, PostgreSQL, JavaScript, dan framework web modern. Saya terbiasa mendigitalisasi alur bisnis, mengembangkan sistem informasi SDM, menangani isu produksi, dan membangun solusi backend yang mudah dipelihara.",
-      skills: "Keahlian Teknis Utama", experience: "Pengalaman Kerja", present: "Sekarang", degree: "Sarjana Terapan Ilmu Komputer", learning: "sedang dipelajari"
+      skills: "Keahlian Teknis Utama", experience: "Perjalanan kerja saya sejauh ini...", degree: "Sarjana Terapan Ilmu Komputer", learning: "sedang dipelajari"
     },
     contact: {
       title: "Kontak & Kolaborasi",
@@ -172,10 +182,11 @@ const messages = {
         failed: "Oops! Terjadi gangguan saat mengirim pesan. Coba lagi atau kirim email langsung."
       }
     },
-    footer: { rights: "Hak cipta dilindungi.", built: "Dibuat dengan Vue 3 & Vite" },
+    footer: { rights: "Hak cipta dilindungi.", built: "Dibuat dengan Vue 3 & Vite", links: "Profil dan kontak" },
+    visits: { title: "Kunjungan", total: "kunjungan sejauh ini", more: "negara lain", note: "Negara baru dicatat sejak akhir Desember 2026, jadi jumlahnya tidak sama dengan total." },
     privacy: {
       title: "Privasi",
-      analytics: "Untuk memahami cara situs ini digunakan, situs mencatat kunjungan halaman: path halaman, domain situs yang menautkan ke sini (bukan alamat lengkapnya), bahasa utama browser Anda, dan apakah Anda memakai ponsel atau komputer. Sebuah ID acak disimpan di browser Anda hanya selama kunjungan ini, agar satu kunjungan tidak terhitung dua kali. Analytics ini tidak memakai ID pengunjung permanen, cookie, maupun nama atau alamat email.",
+      analytics: "Untuk memahami cara situs ini digunakan, situs mencatat kunjungan halaman: path halaman, domain situs yang menautkan ke sini (bukan alamat lengkapnya), bahasa utama browser Anda, apakah Anda memakai ponsel atau komputer, dan negara Anda. Negara diperkirakan oleh penyedia hosting dari alamat IP Anda; alamat IP-nya tidak disimpan dalam catatan ini. Footer hanya menampilkan total kunjungan dan total per negara. Sebuah ID acak disimpan di browser Anda hanya selama kunjungan ini, agar satu kunjungan tidak terhitung dua kali. Analytics ini tidak memakai ID pengunjung permanen, cookie, maupun nama atau alamat email.",
       form: "Pesan yang dikirim lewat formulir kontak diteruskan ke email saya oleh Web3Forms.",
       providers: "Situs ini di-hosting di Vercel, yang juga menyediakan Vercel Web Analytics. Catatan kunjungan disimpan di database Neon, dan font dimuat dari Google Fonts. Layanan-layanan ini menerima alamat IP Anda sebagai bagian dari permintaan web biasa.",
       retention: "Catatan kunjungan belum dihapus otomatis."
@@ -193,6 +204,9 @@ const applyDocumentMeta = (value) => {
   document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
 };
 
+// A remembered language is applied before the app mounts.
+if (locale.value !== "en") applyDocumentMeta(locale.value);
+
 export const useI18n = () => {
   const t = (path) => path.split(".").reduce((value, key) => value?.[key], messages[locale.value]) ?? path;
   const setLocale = (value) => {
@@ -201,6 +215,7 @@ export const useI18n = () => {
 
     const updateLocale = () => {
       locale.value = nextLocale;
+      savePreference(LANGUAGE_KEY, nextLocale);
       applyDocumentMeta(nextLocale);
     };
 

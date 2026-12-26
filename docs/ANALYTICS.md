@@ -22,7 +22,7 @@ Skema `public.analytics_events` (diperiksa langsung di Neon, project `harits-por
 | `visitor_id` | `character varying` | ya | — | Selalu `NULL` untuk data baru. Baris lama (sebelum November 2026) bisa berisi ID permanen dari versi lama; panduan ini sengaja tidak memakainya. |
 | `session_id` | `character varying` | ya | — | ID acak per **tab browser** (disimpan di `sessionStorage`), atau `NULL`. |
 | `referrer` | `text` | ya | — | Origin situs asal, misalnya `https://www.google.com`, atau `NULL`. Baris lama bisa berisi URL lengkap. |
-| `metadata` | `jsonb` | ya | `'{}'::jsonb` | `{"device": "mobile" atau "desktop", "language": "id"}`. |
+| `metadata` | `jsonb` | ya | `'{}'::jsonb` | `{"device": "mobile" atau "desktop", "language": "id", "country": "ID"}`. `country` diisi server dari header Vercel `x-vercel-ip-country` (perkiraan dari IP; IP-nya tidak disimpan) dan baru ada sejak akhir Desember 2026. |
 | `created_at` | `timestamp with time zone` | ya | `now()` | Waktu baris disimpan. Kode tidak mengisinya; nilainya berasal dari default `now()`. |
 
 Kode (`api/analytics.js`) hanya mengisi `event_name`, `path`, `visitor_id`, `session_id`, `referrer`, dan `metadata`. Karena `created_at` boleh `NULL`, query berbasis waktu di bawah tidak menghitung baris tanpa waktu secara diam-diam: query 3 dan bagian filter periode mengabaikannya, sedangkan query 6 menampilkan jumlahnya secara terpisah.
@@ -33,6 +33,7 @@ Kapan page view dikirim:
 - Tidak dikirim oleh browser otomatis (`navigator.webdriver`), misalnya saat tes Playwright.
 - Satu tab hanya mengirim satu page view per path setiap 30 menit. Reload berkali-kali dalam 30 menit tidak menambah hitungan.
 - Jika browser memblokir `sessionStorage`, page view tidak dikirim.
+- Server juga tidak menyimpan sesi dan path yang sama dalam 30 menit, atau lebih dari 60 page view per menit untuk seluruh situs. Balasannya tetap `204`.
 
 ---
 
@@ -166,6 +167,21 @@ WHERE event_name = 'page_view';
 
 `max()` dan perbandingan waktu otomatis mengabaikan `created_at` yang kosong. Jika `page_views_tanpa_waktu` lebih dari 0, baris itu tetap terhitung di query 1, 2, 4, dan 5, tetapi tidak muncul di statistik per hari.
 
+### Query 7 — Kunjungan per negara
+
+```sql
+-- Query 7: page views per negara (kode dua huruf)
+SELECT
+  coalesce(metadata->>'country', '(belum dicatat)') AS negara,
+  count(*) AS page_views
+FROM analytics_events
+WHERE event_name = 'page_view'
+GROUP BY 1
+ORDER BY page_views DESC, negara;
+```
+
+Total dan angka per negara ini juga tampil di footer situs lewat `/api/visits` (`api/visits.js`). Hasilnya disimpan di cache Vercel selama satu jam, jadi footer bisa sedikit tertinggal.
+
 ### Membatasi query 1, 2, 4, 5 ke periode tertentu (opsional)
 
 Query 1, 2, 4, dan 5 menghitung sepanjang waktu. Untuk 30 hari terakhir, tambahkan baris berikut tepat di bawah `WHERE event_name = 'page_view'`:
@@ -191,7 +207,7 @@ Baris dengan `created_at` kosong otomatis tidak ikut dihitung saat filter ini di
 
 Batasan umum:
 
-- **Bukan angka yang terverifikasi.** Endpoint `/api/analytics` bersifat publik dan belum punya rate limiting, sehingga siapa pun bisa mengirim page view palsu. Lonjakan tiba-tiba dari `session_id` atau `sumber` yang aneh perlu dicurigai.
+- **Bukan angka yang terverifikasi.** Endpoint `/api/analytics` bersifat publik. Batas 60 page view per menit menahan banjir data, tetapi siapa pun masih bisa mengirim page view palsu. Lonjakan tiba-tiba dari `session_id` atau `sumber` yang aneh perlu dicurigai.
 - Pengunjung yang memblokir JavaScript, `sessionStorage`, atau request ke `/api/analytics` tidak tercatat.
 - Data lama (sebelum perubahan privasi November 2026) bisa punya format berbeda; query di atas sudah dibuat agar tetap bisa dibaca bersama data baru.
 
@@ -207,9 +223,10 @@ Batasan umum:
 
       | Status | Arti |
       |---|---|
-      | `204` | Tersimpan. |
+      | `204` | Diterima (dan disimpan, kecuali terkena batas di bagian 1). |
       | Tidak ada request | Tab ini sudah mengirim page view untuk path yang sama dalam 30 menit terakhir; buka tab baru. Bisa juga karena `sessionStorage` diblokir atau bukan domain produksi. |
       | `400` | Payload ditolak oleh validasi. |
+      | `403` | Dikirim dari halaman situs lain. |
       | `413` | Payload terlalu besar. |
       | `503` | `DATABASE_URL` belum diset di Vercel. |
       | `500` | Gagal menyimpan ke database; periksa log function di Vercel (pesan diawali `Failed to store analytics event:`). |

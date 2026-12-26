@@ -9,7 +9,7 @@ dan tidak termasuk lisensi MIT.
 Setiap kali menambah library, font, ikon, atau gambar dari pihak lain,
 tambahkan juga ke file ini di PR yang sama.
 
-Terakhir diperiksa: 27 Oktober 2026.
+Terakhir diperiksa: 26 Desember 2026.
 
 ## Library (ikut di hasil build)
 
@@ -18,8 +18,9 @@ Terakhir diperiksa: 27 Oktober 2026.
 | [Vue](https://vuejs.org/) 3 | MIT (Evan You) | UI |
 | [@vercel/analytics](https://github.com/vercel/analytics) | MIT | Statistik kunjungan di Vercel |
 | [@neondatabase/serverless](https://github.com/neondatabase/serverless) | MIT | Akses database di fungsi `api/` |
+| [flag-icons](https://github.com/lipis/flag-icons) | MIT (Panayiotis Lipiridis) | Gambar bendera di footer |
 
-Total 25 paket produksi (`npm ls --omit=dev`): MIT 22, BSD-3-Clause 1,
+Total 26 paket produksi (`npm ls --omit=dev`): MIT 23, BSD-3-Clause 1,
 BSD-2-Clause 1, ISC 1. Alat pengembangan ([Vite](https://vitejs.dev/),
 [Playwright](https://playwright.dev/) Apache-2.0, PostCSS) tidak ikut di
 hasil build.

@@ -1,23 +1,67 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
+  color-scheme: dark;
+
   --bg-primary: #0b0f19;
   --bg-secondary: #131b2e;
   --bg-glass: rgba(19, 27, 46, 0.6);
+  --footer-bg: rgba(11, 15, 25, 0.8);
   --border-glass: rgba(255, 255, 255, 0.06);
-  
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --surface-soft: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --shadow-strong: rgba(0, 0, 0, 0.4);
+  --scrollbar: #1e293b;
+  --scrollbar-hover: #334155;
+
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   /* 4.9:1 on --bg-secondary and 5.5:1 on --bg-primary (WCAG AA for small text). */
   --text-muted: #7c8aa0;
-  
+  --accent-text: #a5b4fc;
+  --error-text: #fca5a5;
+  --focus-ring: #a5b4fc;
+  --title-gradient: linear-gradient(135deg, #fff 30%, #94a3b8 100%);
+  --glow-opacity: 0.15;
+
   /* Category colors */
   --color-legacy: #ef4444; /* Rose/Red */
   --color-modern: #6366f1; /* Indigo */
   --color-public: #10b981; /* Emerald */
-  
+
   --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* data-theme is always set: by the inline script in index.html, then src/theme.js. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.8);
+  --footer-bg: rgba(241, 245, 249, 0.9);
+  --border-glass: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --surface-soft: rgba(15, 23, 42, 0.03);
+  --surface-hover: rgba(15, 23, 42, 0.08);
+  --shadow-strong: rgba(15, 23, 42, 0.14);
+  --scrollbar: #cbd5e1;
+  --scrollbar-hover: #94a3b8;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #5b6779;
+  --accent-text: #4338ca;
+  --error-text: #b91c1c;
+  --focus-ring: #4f46e5;
+  --title-gradient: linear-gradient(135deg, #0f172a 30%, #475569 100%);
+  --glow-opacity: 0.08;
+
+  --color-legacy: #dc2626;
+  --color-modern: #4f46e5;
+  --color-public: #047857;
 }
 
 /* Reset and Global Styles */
@@ -94,7 +138,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #a5b4fc;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -134,11 +178,11 @@ header[id] {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: var(--scrollbar);
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--scrollbar-hover);
 }
 
 /* Container Utility */
@@ -158,7 +202,7 @@ header[id] {
   pointer-events: none;
   z-index: -1;
   filter: blur(120px);
-  opacity: 0.15;
+  opacity: var(--glow-opacity);
 }
 
 .orb-left {
@@ -214,7 +258,7 @@ header[id] {
   text-align: center;
   margin-bottom: 1rem;
   letter-spacing: -0.025em;
-  background: linear-gradient(135deg, #fff 30%, #94a3b8 100%);
+  background: var(--title-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

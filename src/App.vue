@@ -3,6 +3,8 @@ import { ref, computed, nextTick } from "vue";
 import { projects } from "./data/projects";
 import CertificationsSection from "./components/CertificationsSection.vue";
 import Navbar from "./components/Navbar.vue";
+import ExperienceTimeline from "./components/ExperienceTimeline.vue";
+import FooterVisits from "./components/FooterVisits.vue";
 import HeroSection from "./components/HeroSection.vue";
 import ProjectFilter from "./components/ProjectFilter.vue";
 import ProjectCard from "./components/ProjectCard.vue";
@@ -243,86 +245,7 @@ const submitForm = async () => {
             </div>
           </div>
 
-          <div class="about-experience glass">
-            <h3 class="about-card-title">{{ t("about.experience") }}</h3>
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-marker ui-marker"></div>
-                <div class="timeline-content">
-                  <span class="job-date">{{ locale === "en" ? "March 2026 - August 31, 2026" : "Maret 2026 - 31 Agustus 2026" }}</span>
-                  <h4 class="job-role">{{ locale === "en" ? "Web Programmer (Contract, completed)" : "Web Programmer (Kontrak, selesai)" }}</h4>
-                  <h5 class="job-company">Universitas Indonesia</h5>
-                  <ul v-if="locale === 'id'" class="job-details">
-                    <li>Berkontribusi pada pengembangan Iterasi 2 SICAKEP sebagai bagian dari tim.</li>
-                    <li>Menangani development Iterasi 2 ORBIT, dengan kolaborasi internal untuk kebutuhan, desain, dan pengujian.</li>
-                    <li>Berkontribusi pada pengembangan awal COSMO sebagai bagian dari tim menggunakan Go, Gin, Nuxt, Vue, PostgreSQL, dan REST API.</li>
-                    <li>Menginvestigasi dan menyelesaikan isu produksi pada legacy code, session, business rules, dan anomali data sistem SDM.</li>
-                  </ul>
-                  <ul v-else class="job-details">
-                    <li>Contributed to SICAKEP Iteration 2 as part of the development team.</li>
-                    <li>Handled development for ORBIT Iteration 2, with internal collaboration on requirements, design, and testing.</li>
-                    <li>Contributed to the initial development of COSMO as part of the team using Go, Gin, Nuxt, Vue, PostgreSQL, and REST APIs.</li>
-                    <li>Investigated and resolved production issues involving legacy code, sessions, business rules, and anomalous HR data.</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="timeline-item">
-                <div class="timeline-marker ui-marker"></div>
-                <div class="timeline-content">
-                  <span class="job-date">{{ locale === "en" ? "September 2025 - February 2026" : "September 2025 - Februari 2026" }}</span>
-                  <h4 class="job-role">Web Programmer Intern</h4>
-                  <h5 class="job-company">Universitas Indonesia</h5>
-                  <ul v-if="locale === 'id'" class="job-details">
-                    <li>Berkontribusi pada pengembangan Iterasi 1 SICAKEP sebagai bagian dari tim.</li>
-                    <li>Menangani development Iterasi 1 ORBIT, termasuk modul awal kuesioner analisis beban kerja, dengan kolaborasi internal untuk kebutuhan, desain, dan pengujian.</li>
-                    <li>Mengembangkan workflow data pegawai serta melakukan testing, debugging, dan penyempurnaan fitur berdasarkan umpan balik pengguna.</li>
-                  </ul>
-                  <ul v-else class="job-details">
-                    <li>Contributed to SICAKEP Iteration 1 as part of the development team.</li>
-                    <li>Handled development for ORBIT Iteration 1, including the initial workload-analysis questionnaire, with internal collaboration on requirements, design, and testing.</li>
-                    <li>Developed employee-data workflows and performed testing, debugging, and iterative improvements based on user feedback.</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="timeline-item">
-                <div class="timeline-marker sig-marker"></div>
-                <div class="timeline-content">
-                  <span class="job-date">{{ locale === "en" ? "June 2024 - February 2025" : "Juni 2024 - Februari 2025" }}</span>
-                  <h4 class="job-role">IT Programmer Intern</h4>
-                  <h5 class="job-company">PT Saraswanti Indo Genetech</h5>
-                  <ul v-if="locale === 'id'" class="job-details">
-                    <li>Mengembangkan generator PDF dinamis serta fitur pembaruan data dan sinkronisasi presensi mandiri.</li>
-                    <li>Merancang dan mengembangkan Sistem Informasi Manajemen Koperasi menggunakan Angular, TypeScript, PHP/Lumen, REST API, dan MySQL.</li>
-                    <li>Menyiapkan environment pengembangan lokal yang kompatibel dengan versi PHP aplikasi yang ada.</li>
-                  </ul>
-                  <ul v-else class="job-details">
-                    <li>Developed dynamic PDF generation, employee-data updates, and attendance synchronization features.</li>
-                    <li>Designed and developed a cooperative management system using Angular, TypeScript, PHP/Lumen, REST APIs, and MySQL.</li>
-                    <li>Prepared a local development environment compatible with the application's PHP version.</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="timeline-item">
-                <div class="timeline-marker sbrc-marker"></div>
-                <div class="timeline-content">
-                  <span class="job-date">{{ locale === "en" ? "February 2024 - June 2024" : "Februari 2024 - Juni 2024" }}</span>
-                  <h4 class="job-role">Web Developer Intern</h4>
-                  <h5 class="job-company">SBRC IPB University</h5>
-                  <ul v-if="locale === 'id'" class="job-details">
-                    <li>Membangun sistem inventaris alat dan bahan laboratorium menggunakan Laravel, PHP 8.2+, dan MySQL.</li>
-                    <li>Mendigitalkan pencatatan stok, peminjaman, riwayat, dan ketersediaan aset.</li>
-                  </ul>
-                  <ul v-else class="job-details">
-                    <li>Built a laboratory equipment and materials inventory system using Laravel, PHP 8.2+, and MySQL.</li>
-                    <li>Digitalized stock, borrowing, history, and asset-availability records.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ExperienceTimeline />
         </div>
       </div>
     </section>
@@ -438,8 +361,14 @@ const submitForm = async () => {
     </main>
 
     <footer class="footer">
+      <FooterVisits class="container" />
       <div class="container footer-content">
         <p>&copy; 2026 Harits.Dev. {{ t("footer.rights") }}</p>
+        <nav class="footer-links" :aria-label="t('footer.links')">
+          <a href="https://github.com/haritsAchmad" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/harits-achmad-fauzan-815b5926b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:harits.achmad2003@gmail.com">Email</a>
+        </nav>
         <p>{{ t("footer.built") }}</p>
       </div>
       <details id="privacy" class="container privacy-notice">
@@ -477,7 +406,7 @@ const submitForm = async () => {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
   gap: 2.5rem;
-  align-items: stretch;
+  align-items: start;
   margin-top: 2rem;
 }
 
@@ -542,7 +471,7 @@ const submitForm = async () => {
   font-size: 0.8rem;
   font-weight: 600;
   padding: 0.3rem 0.65rem;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-soft);
   border: 1px solid var(--border-glass);
   color: var(--text-secondary);
   border-radius: 6px;
@@ -573,7 +502,10 @@ const submitForm = async () => {
 .timeline-content { display: flex; flex-direction: column; }
 .job-date { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.25rem; }
 .job-role { font-size: 1.15rem; font-weight: 700; }
-.job-company { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.75rem; }
+.job-company { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); }
+.job-unit { font-size: 0.85rem; color: var(--text-secondary); }
+.job-details { margin-top: 0.75rem; }
+.experience-story { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
 .job-details { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
 .job-details li { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; position: relative; padding-left: 0.85rem; }
 .job-details li::before { content: "•"; position: absolute; left: 0; color: var(--text-muted); }
@@ -623,19 +555,19 @@ const submitForm = async () => {
   border-radius: 8px;
   color: var(--text-secondary);
 }
-.social-link:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.04); }
+.social-link:hover { color: var(--text-primary); background: var(--surface-soft); }
 
 .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
 .contact-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.form-error { color: #fca5a5; font-size: 0.85rem; line-height: 1.5; }
+.form-error { color: var(--error-text); font-size: 0.85rem; line-height: 1.5; }
 .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
 .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
 .glass-input {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-soft);
   border: 1px solid var(--border-glass);
   border-radius: 8px;
   padding: 0.75rem 1rem;
-  color: #fff;
+  color: var(--text-primary);
   font-family: var(--font-main);
   font-size: 0.95rem;
 }
@@ -654,12 +586,15 @@ const submitForm = async () => {
 .submit-btn:hover { transform: translateY(-1px); }
 .submit-btn:disabled { opacity: 0.65; cursor: wait; }
 .success-message:focus { outline: none; }
-.success-message:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 3px; }
+.success-message:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 .success-message { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; padding: 2rem 0; }
 .success-icon { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(16, 185, 129, 0.1); color: var(--color-public); font-size: 1.5rem; margin-bottom: 1.25rem; }
 .success-desc { font-size: 0.9rem; color: var(--text-secondary); }
-.footer { border-top: 1px solid var(--border-glass); padding: 2rem 0; background: rgba(11, 15, 25, 0.8); }
-.footer-content { display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.85rem; }
+.footer { border-top: 1px solid var(--border-glass); padding: 2rem 0; background: var(--footer-bg); }
+.footer-content { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; color: var(--text-muted); font-size: 0.85rem; }
+.footer-links { display: flex; gap: 1.25rem; }
+.footer-links a { color: var(--text-secondary); text-decoration: none; }
+.footer-links a:hover { color: var(--text-primary); text-decoration: underline; }
 .privacy-notice { margin-top: 1.25rem; color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; }
 .privacy-notice summary { cursor: pointer; color: var(--text-secondary); font-weight: 600; width: fit-content; }
 .privacy-notice p { margin-top: 0.6rem; max-width: 760px; }
@@ -668,7 +603,7 @@ const submitForm = async () => {
   .about-grid,
   .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .projects-grid { grid-template-columns: 1fr; }
-  .footer-content { flex-direction: column; gap: 0.75rem; text-align: center; }
+  .footer-content { flex-direction: column; align-items: center; text-align: center; }
 }
 
 @media (max-width: 520px) {

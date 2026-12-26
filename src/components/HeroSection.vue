@@ -120,8 +120,8 @@ const { cvUrl, cvFilename } = useCv();
   height: 300px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 20px 40px var(--shadow-strong);
   transition: var(--transition-smooth);
 }
 
@@ -204,7 +204,7 @@ const { cvUrl, cvFilename } = useCv();
 /* Second primary call to action, for visitors looking for services. */
 .btn-services {
   background-color: transparent;
-  color: #c7d2fe;
+  color: var(--accent-text);
   box-shadow: none;
 }
 
@@ -238,13 +238,13 @@ const { cvUrl, cvFilename } = useCv();
 }
 
 .btn-secondary {
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--surface-soft);
   color: var(--text-primary);
   border: 1px solid var(--border-glass);
 }
 
 .btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: var(--surface-hover);
   transform: translateY(-2px);
 }
 

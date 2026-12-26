@@ -75,7 +75,7 @@ const hintId = (name) => `${props.idPrefix}-${name}-hint`;
 }
 
 .option-secondary {
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--surface-soft);
   color: var(--text-primary);
   border: 1px solid var(--border-glass);
 }
@@ -85,7 +85,7 @@ const hintId = (name) => `${props.idPrefix}-${name}-hint`;
 }
 
 .option-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: var(--surface-hover);
 }
 
 .option-hint {

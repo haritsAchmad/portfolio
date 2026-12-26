@@ -168,12 +168,12 @@ const localizedServices = computed(() =>
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--border-glass);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-soft);
 }
 
 .evidence-link {
   font-weight: 700;
-  color: #a5b4fc;
+  color: var(--accent-text);
   text-decoration: none;
 }
 

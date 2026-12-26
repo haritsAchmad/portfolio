@@ -46,7 +46,7 @@ test('services render in English and Indonesian with evidence labels', async ({ 
     await expect(cards.nth(index).getByRole('link')).toHaveCount(service.evidence.length)
   }
   await expect(section).toContainText('not on previous freelance contracts')
-  await expect(section).toContainText('Professional project')
+  await expect(section).toContainText('Office project')
   await expect(section).not.toContainText(/testimonial|clients served|\d+\s*%|24\/7/i)
 
   await switchLanguage(page, 'ID')
@@ -55,7 +55,7 @@ test('services render in English and Indonesian with evidence labels', async ({ 
     await expect(cards.nth(index).getByRole('heading', { level: 3 })).toHaveText(service.id.title)
   }
   await expect(section).toContainText('bukan dari kontrak freelance sebelumnya')
-  await expect(section).toContainText('Proyek profesional')
+  await expect(section).toContainText('Proyek kantor')
   await expect(section).not.toContainText(/Web Application Development|What this covers|Related experience/)
 })
 

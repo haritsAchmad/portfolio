@@ -1,7 +1,8 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
-import { useI18n } from "../i18n";
+import { LOCALES, useI18n } from "../i18n";
 import { useCv } from "../useCv";
+import ThemeToggle from "./ThemeToggle.vue";
 
 const { locale, setLocale, t } = useI18n();
 const { cvUrl, cvFilename } = useCv();
@@ -58,9 +59,19 @@ onBeforeUnmount(() => {
       </div>
       <div class="nav-links">
         <a v-for="link in links" :key="link.href" :href="link.href" class="nav-link">{{ t(link.key) }}</a>
-        <div class="language-switch" role="group" :aria-label="t('nav.language')">
-          <button type="button" :class="{ active: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
-          <button type="button" :class="{ active: locale === 'id' }" :aria-pressed="locale === 'id'" @click="setLocale('id')">ID</button>
+        <div class="nav-preferences">
+          <div class="language-switch" role="group" :aria-label="t('nav.language')">
+            <button
+              v-for="option in LOCALES"
+              :key="option.code"
+              type="button"
+              :class="{ active: locale === option.code }"
+              :aria-pressed="locale === option.code"
+              :title="option.name"
+              @click="setLocale(option.code)"
+            >{{ option.code.toUpperCase() }}</button>
+          </div>
+          <ThemeToggle />
         </div>
         <a :href="cvUrl" :download="cvFilename" class="btn-cv glass">{{ t("nav.cv") }}</a>
         <button
@@ -149,43 +160,51 @@ onBeforeUnmount(() => {
   border-radius: 6px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--text-primary);
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-strong);
   transition: var(--transition-smooth);
 }
 
 .btn-cv:hover {
+  color: #fff;
   background: var(--color-modern);
   border-color: var(--color-modern);
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
   transform: translateY(-1px);
 }
 
+.nav-preferences {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .language-switch {
   display: flex;
-  padding: 0.2rem;
+  height: 36px;
+  padding: 3px;
   border: 1px solid var(--border-glass);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-soft);
 }
 
 .language-switch button {
   border: 0;
   border-radius: 5px;
-  padding: 0.3rem 0.5rem;
+  min-width: 34px;
+  padding: 0 0.5rem;
   background: transparent;
   color: var(--text-muted);
   font: inherit;
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
-  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  transition: color 180ms ease, background-color 180ms ease;
 }
 
 .language-switch button:hover {
   color: var(--text-primary);
-  transform: translateY(-1px);
 }
 
 .language-switch button.active {
@@ -201,7 +220,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   border: 1px solid var(--border-glass);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-soft);
   cursor: pointer;
 }
 

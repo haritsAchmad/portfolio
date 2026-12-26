@@ -418,7 +418,7 @@ Arsip ini hanya satu salinan di satu disk. Untuk ketahanan:
 | `session_id` | ID acak per tab browser. Pseudonymous. |
 | `visitor_id` | Pada baris sebelum November 2026: **ID permanen per browser** dari versi lama. Pseudonymous, dan termasuk data pribadi. |
 | `referrer` | Data baru: hanya origin situs. Baris lama: bisa berupa **URL lengkap** dengan path dan parameter. |
-| `metadata` | Data baru: perangkat dan bahasa. Baris lama: bisa berisi zona waktu, ukuran layar, dan locale lengkap. |
+| `metadata` | Data baru: perangkat, bahasa, dan negara. Baris lama: bisa berisi zona waktu, ukuran layar, dan locale lengkap. |
 | `path`, `created_at_*` | Halaman dan waktu kunjungan. Jika digabung dengan `session_id`, pola kunjungan per sesi bisa direkonstruksi. |
 
 Arsip **tidak** berisi IP, nama, atau email. Pesan formulir kontak tidak disimpan di tabel ini.

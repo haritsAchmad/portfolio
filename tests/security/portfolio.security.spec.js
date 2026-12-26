@@ -121,7 +121,7 @@ test('external links use expected HTTPS targets and safe rel', async ({ page }, 
   const links = await page.locator('a[href]').evaluateAll(elements => elements.map(element => ({
     href: element.href, target: element.target, rel: element.rel.split(/\s+/),
   })))
-  const allowed = new Set(['github.com', 'www.linkedin.com', 'www.instagram.com', 'wa.me'])
+  const allowed = new Set(['github.com', 'www.linkedin.com', 'www.instagram.com', 'wa.me', 'tandatangan-mu.vercel.app'])
   const webProtocols = new Set(['http:', 'https:'])
   const externalLinks = links.filter(link => {
     const url = new URL(link.href)
