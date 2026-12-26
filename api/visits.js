@@ -1,9 +1,11 @@
 import { neon } from '@neondatabase/serverless'
 
-// Public totals for the footer: all page views, and per country the page views
+// Public totals for the footer: all visits, and per country the visits
 // and the day of the latest one (never the time). Nothing else leaves the
-// database. Vercel's CDN keeps the answer for five minutes, so visitors do not each cause a query. A query string would be a new
-// cache entry every time, so those requests are refused before the database.
+// database. Vercel's CDN keeps the answer for five minutes, so
+// visitors do not each cause a query. A query string would be a new cache entry
+// every time, so those requests are refused before the database.
+// Opening a second page of the site in the same half hour is the same visit.
 const COUNTRY_PATTERN = /^[A-Z]{2}$/
 const CACHE = 'public, max-age=60, s-maxage=300, stale-while-revalidate=300'
 
@@ -28,8 +30,15 @@ export async function handleVisits(request, connect) {
         metadata->>'country' AS country,
         count(*)::int AS visits,
         to_char(max(created_at) AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD') AS last
-      FROM analytics_events
+      FROM analytics_events AS view
       WHERE event_name = 'page_view'
+        AND NOT EXISTS (
+          SELECT 1 FROM analytics_events AS earlier
+          WHERE earlier.session_id = view.session_id
+            AND earlier.path <> view.path
+            AND earlier.id < view.id
+            AND earlier.created_at > view.created_at - interval '30 minutes'
+        )
       GROUP BY 1
     `
     return Response.json(summarize(rows), { headers: { 'Cache-Control': CACHE } })

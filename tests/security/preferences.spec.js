@@ -71,7 +71,7 @@ test('the current job comes first and publishes only confirmed facts', async ({ 
 })
 
 test('every project card says whether it is office, personal, or academic work', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/projects/')
   for (const project of projects) {
     const label = { professional: 'Office project', personal: 'Personal project', academic: 'Academic project' }[project.kind]
     await expect(page.locator(`#project-${project.id} .project-kind`)).toHaveText(label)
@@ -88,7 +88,7 @@ test('personal projects explain their stack and compatibility in both languages'
     expect(rows).toHaveProperty('platform')
     for (const text of Object.values(rows)) expect(text.en && text.id).toBeTruthy()
   }
-  await page.goto('/')
+  await page.goto('/projects/')
   await expect(page.locator('.project-specs')).toHaveCount(personal.length)
   const card = page.locator('#project-17')
   await expect(card.locator('.project-status')).toContainText('Work in progress')

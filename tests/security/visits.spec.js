@@ -60,7 +60,11 @@ test('totals are summed, sorted, cached, and limited to country codes', async ()
   // One aggregate query; no per-visit column is read.
   expect(db.calls).toHaveLength(1)
   expect(db.calls[0].text).toMatch(/GROUP BY/)
-  expect(db.calls[0].text).not.toMatch(/session_id|referrer|visitor_id/)
+  // The session ID may only decide what counts as one visit, never be returned.
+  const [columns] = db.calls[0].text.split(/\bFROM analytics_events\b/)
+  expect(columns).toContain('AS visits')
+  expect(columns).not.toMatch(/session_id/)
+  expect(db.calls[0].text).not.toMatch(/referrer|visitor_id/)
 })
 
 test('cache-busting query strings never reach the database', async () => {

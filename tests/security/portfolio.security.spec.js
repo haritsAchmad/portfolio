@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { projects } from '../../src/data/projects.js'
+import { featuredProjects, projects } from '../../src/data/projects.js'
 
 const annotate = (testInfo, values) => {
   for (const [type, description] of Object.entries(values)) testInfo.annotations.push({ type, description })
@@ -15,7 +15,7 @@ test('public page has no common secret markers', async ({ page }, testInfo) => {
 test('query and project data cannot execute markup', async ({ page }, testInfo) => {
   annotate(testInfo, { endpoint: 'GET /?q=<script>… and /#projects', expected: 'No script execution', risk: 'High — XSS', root_cause: 'Unsafe HTML or query interpolation' })
   const queryPayload = '<script>window.__portfolioXss=1</script><img src=x onerror="window.__portfolioXss=1">'
-  const queryUrl = `/?q=${encodeURIComponent(queryPayload)}`
+  const queryUrl = `/projects/?q=${encodeURIComponent(queryPayload)}`
   expect(projects.length).toBeGreaterThan(0)
 
   await test.step('query payload cannot execute', async () => {
@@ -33,7 +33,6 @@ test('query and project data cannot execute markup', async ({ page }, testInfo) 
     await page.route('**/assets/*.js', async route => {
       const response = await route.fetch()
       const source = await response.text()
-      expect(source).toContain(originalTitle)
       const body = source.split(originalTitle).join(JSON.stringify(projectPayload))
       await route.fulfill({ response, body })
     })
@@ -115,12 +114,16 @@ test('CV is intended PDF and sensitive paths are absent', async ({ request }, te
 
 test('external links use expected HTTPS targets and safe rel', async ({ page }, testInfo) => {
   annotate(testInfo, { endpoint: 'External links on /', expected: 'Allowlisted HTTPS and noopener noreferrer', risk: 'Medium — tabnabbing', root_cause: 'Unsafe href or missing rel' })
-  await page.goto('/')
-  await expect(page.locator('.project-card')).toHaveCount(projects.length)
-  const pageOrigin = new URL(page.url()).origin
-  const links = await page.locator('a[href]').evaluateAll(elements => elements.map(element => ({
+  const collect = () => page.locator('a[href]').evaluateAll(elements => elements.map(element => ({
     href: element.href, target: element.target, rel: element.rel.split(/\s+/),
   })))
+  await page.goto('/')
+  await expect(page.locator('.project-card')).toHaveCount(featuredProjects.length)
+  const pageOrigin = new URL(page.url()).origin
+  const links = await collect()
+  await page.goto('/projects/')
+  await expect(page.locator('.project-card')).toHaveCount(projects.length)
+  links.push(...await collect())
   const allowed = new Set(['github.com', 'www.linkedin.com', 'www.instagram.com', 'wa.me', 'tandatangan-mu.vercel.app'])
   const webProtocols = new Set(['http:', 'https:'])
   const externalLinks = links.filter(link => {

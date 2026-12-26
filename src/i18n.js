@@ -13,14 +13,18 @@ const messages = {
   en: {
     meta: {
       title: "Harits Achmad Fauzan | Software Developer",
-      description: "Harits Achmad Fauzan is a software developer who builds and maintains internal web applications, REST APIs, and database workflows with Go, PHP, and PostgreSQL. Open to full-time roles and independent IT projects."
+      description: "Harits Achmad Fauzan is a software developer who builds and maintains internal web applications, REST APIs, and database workflows with Go, PHP, and PostgreSQL. Open to freelance IT projects."
+    },
+    projectsMeta: {
+      title: "Projects | Harits Achmad Fauzan",
+      description: "Office, personal, and academic projects by Harits Achmad Fauzan: internal web applications, document tools, and local AI experiments, each with its stack, role, and current status."
     },
     nav: {
       home: "Home", projects: "Projects", services: "Services", experience: "Experience", certifications: "Certifications", contact: "Contact", cv: "Download CV",
       main: "Main navigation", menuOpen: "Open navigation menu", menuClose: "Close navigation menu", language: "Language", themeLight: "Switch to light theme", themeDark: "Switch to dark theme", skip: "Skip to main content"
     },
     hero: {
-      badge: "Open to full-time roles & freelance projects",
+      badge: "Open to freelance projects",
       titleBefore: "Building",
       titleAccent: "internal systems",
       titleAfter: "that are clear, secure, and reliable.",
@@ -35,6 +39,9 @@ const messages = {
     projects: {
       title: "What I've built so far...",
       subtitle: "Office projects I contributed to as part of my job, and personal projects I build on my own.",
+      featured: "A selection of office and personal projects.",
+      seeAll: "See all projects",
+      back: "Back to home",
       contribution: "Key contributions",
       result: "Outcome:",
       repository: "View repository",
@@ -109,14 +116,18 @@ const messages = {
   id: {
     meta: {
       title: "Harits Achmad Fauzan | Pengembang Perangkat Lunak",
-      description: "Harits Achmad Fauzan adalah pengembang perangkat lunak yang membangun dan memelihara aplikasi web internal, REST API, dan alur kerja database dengan Go, PHP, dan PostgreSQL. Terbuka untuk posisi full-time dan proyek IT independen."
+      description: "Harits Achmad Fauzan adalah pengembang perangkat lunak yang membangun dan memelihara aplikasi web internal, REST API, dan alur kerja database dengan Go, PHP, dan PostgreSQL. Terbuka untuk proyek IT freelance."
+    },
+    projectsMeta: {
+      title: "Proyek | Harits Achmad Fauzan",
+      description: "Proyek kantor, mandiri, dan akademik Harits Achmad Fauzan: aplikasi web internal, alat dokumen, dan eksperimen AI lokal, lengkap dengan stack, peran, dan status terkininya."
     },
     nav: {
       home: "Beranda", projects: "Proyek", services: "Layanan", experience: "Pengalaman", certifications: "Sertifikasi", contact: "Kontak", cv: "Unduh CV",
       main: "Navigasi utama", menuOpen: "Buka menu navigasi", menuClose: "Tutup menu navigasi", language: "Bahasa", themeLight: "Ganti ke tema terang", themeDark: "Ganti ke tema gelap", skip: "Lewati ke konten utama"
     },
     hero: {
-      badge: "Terbuka untuk posisi full-time & proyek freelance",
+      badge: "Terbuka untuk proyek freelance",
       titleBefore: "Membangun",
       titleAccent: "sistem internal",
       titleAfter: "yang jelas, aman, dan dapat diandalkan.",
@@ -127,6 +138,7 @@ const messages = {
     projects: {
       title: "Yang sudah saya bangun sejauh ini...",
       subtitle: "Proyek kantor yang saya kerjakan sebagai bagian dari pekerjaan, dan proyek mandiri yang saya buat sendiri.",
+      featured: "Beberapa pilihan dari proyek kantor dan proyek mandiri.", seeAll: "Lihat semua proyek", back: "Kembali ke beranda",
       contribution: "Kontribusi utama", result: "Hasil:", repository: "Lihat repository", site: "Buka situsnya",
       specs: { title: "Stack & kompatibilitas", stack: "Stack", platform: "Berjalan di", hardware: "Perangkat", needs: "Kebutuhan" },
       kind: { professional: "Proyek kantor", personal: "Proyek mandiri", academic: "Proyek akademik" },
@@ -194,11 +206,11 @@ const messages = {
   }
 };
 
-// Keeps <html lang>, <title>, and the meta description (all in index.html,
-// which holds the English values for crawlers) in step with the active
+// Keeps <html lang>, <title>, and the meta description (in index.html and
+// projects/index.html, which hold the English values for crawlers) in step with the active
 // language. Only existing elements are updated; nothing is added.
 const applyDocumentMeta = (value) => {
-  const meta = messages[value].meta;
+  const meta = messages[value][document.documentElement.dataset.page === "projects" ? "projectsMeta" : "meta"];
   document.documentElement.lang = value;
   document.title = meta.title;
   document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);

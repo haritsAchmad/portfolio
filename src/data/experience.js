@@ -35,9 +35,9 @@ export const experience = [
       role: "Web Programmer (Contract, completed)",
       company: "Universitas Indonesia",
       details: [
-        "Contributed to SICAKEP Iteration 2 as part of the development team.",
-        "Handled development for ORBIT Iteration 2, with internal collaboration on requirements, design, and testing.",
-        "Contributed to the initial development of COSMO as part of the team using Go, Gin, Nuxt, Vue, PostgreSQL, and REST APIs.",
+        "Contributed to Iteration 2 of SICAKEP, an employee performance system, as part of the development team.",
+        "Handled development for Iteration 2 of ORBIT, a job and workload analysis system, with internal collaboration on requirements, design, and testing.",
+        "Contributed to the initial development of COSMO, a recruitment management system, as part of the team using Go, Gin, Nuxt, Vue, PostgreSQL, and REST APIs.",
         "Investigated and resolved production issues involving legacy code, sessions, business rules, and anomalous HR data."
       ]
     },
@@ -46,9 +46,9 @@ export const experience = [
       role: "Web Programmer (Kontrak, selesai)",
       company: "Universitas Indonesia",
       details: [
-        "Berkontribusi pada pengembangan Iterasi 2 SICAKEP sebagai bagian dari tim.",
-        "Menangani development Iterasi 2 ORBIT, dengan kolaborasi internal untuk kebutuhan, desain, dan pengujian.",
-        "Berkontribusi pada pengembangan awal COSMO sebagai bagian dari tim menggunakan Go, Gin, Nuxt, Vue, PostgreSQL, dan REST API.",
+        "Berkontribusi pada pengembangan Iterasi 2 SICAKEP, sistem capaian kinerja pegawai, sebagai bagian dari tim.",
+        "Menangani development Iterasi 2 ORBIT, sistem analisis jabatan dan beban kerja, dengan kolaborasi internal untuk kebutuhan, desain, dan pengujian.",
+        "Berkontribusi pada pengembangan awal COSMO, sistem pengelolaan rekrutmen, sebagai bagian dari tim menggunakan Go, Gin, Nuxt, Vue, PostgreSQL, dan REST API.",
         "Menginvestigasi dan menyelesaikan isu produksi pada legacy code, session, business rules, dan anomali data sistem SDM."
       ]
     }
@@ -61,8 +61,8 @@ export const experience = [
       role: "Web Programmer Intern",
       company: "Universitas Indonesia",
       details: [
-        "Contributed to SICAKEP Iteration 1 as part of the development team.",
-        "Handled development for ORBIT Iteration 1, including the initial workload-analysis questionnaire, with internal collaboration on requirements, design, and testing.",
+        "Contributed to Iteration 1 of SICAKEP, an employee performance system, as part of the development team.",
+        "Handled development for Iteration 1 of ORBIT, a job and workload analysis system, including the initial workload-analysis questionnaire, with internal collaboration on requirements, design, and testing.",
         "Developed employee-data workflows and performed testing, debugging, and iterative improvements based on user feedback."
       ]
     },
@@ -71,8 +71,8 @@ export const experience = [
       role: "Web Programmer Intern",
       company: "Universitas Indonesia",
       details: [
-        "Berkontribusi pada pengembangan Iterasi 1 SICAKEP sebagai bagian dari tim.",
-        "Menangani development Iterasi 1 ORBIT, termasuk modul awal kuesioner analisis beban kerja, dengan kolaborasi internal untuk kebutuhan, desain, dan pengujian.",
+        "Berkontribusi pada pengembangan Iterasi 1 SICAKEP, sistem capaian kinerja pegawai, sebagai bagian dari tim.",
+        "Menangani development Iterasi 1 ORBIT, sistem analisis jabatan dan beban kerja, termasuk modul awal kuesioner analisis beban kerja, dengan kolaborasi internal untuk kebutuhan, desain, dan pengujian.",
         "Mengembangkan workflow data pegawai serta melakukan testing, debugging, dan penyempurnaan fitur berdasarkan umpan balik pengguna."
       ]
     }

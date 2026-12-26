@@ -19,3 +19,5 @@
 - [x] Footer: bendera negara dan jumlah kunjungan (26 Desember 2026).
 - [x] Footer: jumlah orang yang sedang melihat (26 Desember 2026).
 - [x] Sertifikat pelatihan BSSN (26 Desember 2026).
+- [x] Halaman semua proyek di `/projects/`, beranda hanya pilihan (26 Desember 2026).
+- [x] CV ATS dua bahasa dari data situs (26 Desember 2026).

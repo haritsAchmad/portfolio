@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-page="projects">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b0f19" />
+    <!-- Sets the theme before the first paint; src/theme.js takes over from there. -->
+    <script>
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("portfolio_theme"); } catch (error) {}
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- English is the default language; src/i18n.js swaps title and description when the visitor switches to Indonesian. -->
+    <title>Projects | Harits Achmad Fauzan</title>
+    <meta name="description" content="Office, personal, and academic projects by Harits Achmad Fauzan: internal web applications, document tools, and local AI experiments, each with its stack, role, and current status." />
+    <link rel="canonical" href="https://portfolio-pied-ten-84.vercel.app/projects/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Harits Achmad Fauzan" />
+    <meta property="og:title" content="Projects | Harits Achmad Fauzan" />
+    <meta property="og:description" content="Office, personal, and academic projects by Harits Achmad Fauzan: internal web applications, document tools, and local AI experiments, each with its stack, role, and current status." />
+    <meta property="og:url" content="https://portfolio-pied-ten-84.vercel.app/projects/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="id_ID" />
+    <meta property="og:image" content="https://portfolio-pied-ten-84.vercel.app/profile-preview.jpeg" />
+    <meta property="og:image:alt" content="Photo of Harits Achmad Fauzan" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="https://portfolio-pied-ten-84.vercel.app/profile-preview.jpeg" />
+    <meta name="twitter:image:alt" content="Photo of Harits Achmad Fauzan" />
+    <meta name="twitter:title" content="Projects | Harits Achmad Fauzan" />
+    <meta name="twitter:description" content="Office, personal, and academic projects by Harits Achmad Fauzan: internal web applications, document tools, and local AI experiments, each with its stack, role, and current status." />
+
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/projects-main.js"></script>
+  </body>
+</html>

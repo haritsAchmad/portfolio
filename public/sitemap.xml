@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Single-page site: both languages share one URL. -->
+<!-- Both languages share the same URLs. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://portfolio-pied-ten-84.vercel.app/</loc>
+  </url>
+  <url>
+    <loc>https://portfolio-pied-ten-84.vercel.app/projects/</loc>
   </url>
 </urlset>

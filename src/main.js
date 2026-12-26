@@ -1,10 +1,7 @@
-import { createApp } from 'vue'
-import { inject } from '@vercel/analytics'
-import './style.css'
 import App from './App.vue'
-import { trackPageView } from './analytics'
-import { startPresence } from './presence'
+import { PROJECTS_PAGE } from './data/projects'
+import { start } from './start'
 
-inject()
-createApp(App).mount('#app')
-trackPageView().then(startPresence)
+// Project cards used to be on this page; older links still find them.
+if (/^#project-\d+$/.test(window.location.hash)) window.location.replace(PROJECTS_PAGE + window.location.hash)
+else start(App)

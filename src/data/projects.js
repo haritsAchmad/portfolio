@@ -466,3 +466,7 @@ export const projects = [
   (left, right) =>
     projectPriority.indexOf(left.title) - projectPriority.indexOf(right.title)
 );
+
+// All projects are on their own page; the home page shows the first few.
+export const PROJECTS_PAGE = "/projects/";
+export const featuredProjects = projects.slice(0, 6);

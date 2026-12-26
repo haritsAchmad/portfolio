@@ -7,7 +7,11 @@ import ThemeToggle from "./ThemeToggle.vue";
 const { locale, setLocale, t } = useI18n();
 const { cvUrl, cvFilename } = useCv();
 
-const links = [
+const props = defineProps({
+  page: { type: String, default: "home" }
+});
+
+const sections = [
   { href: "#hero", key: "nav.home" },
   { href: "#projects", key: "nav.projects" },
   { href: "#services", key: "nav.services" },
@@ -15,6 +19,12 @@ const links = [
   { href: "#certifications", key: "nav.certifications" },
   { href: "#contact", key: "nav.contact" }
 ];
+// Outside the home page the sections are reached through "/".
+const links = props.page === "home"
+  ? sections
+  : sections.map((link) => link.key === `nav.${props.page}`
+    ? { ...link, href: `/${props.page}/`, current: "page" }
+    : { ...link, href: `/${link.href}` });
 
 // The mobile menu replaces the links hidden below 960px.
 const menuOpen = ref(false);
@@ -58,7 +68,7 @@ onBeforeUnmount(() => {
         <span class="brand-text">Harits.Dev</span>
       </div>
       <div class="nav-links">
-        <a v-for="link in links" :key="link.href" :href="link.href" class="nav-link">{{ t(link.key) }}</a>
+        <a v-for="link in links" :key="link.href" :href="link.href" :aria-current="link.current" class="nav-link">{{ t(link.key) }}</a>
         <div class="nav-preferences">
           <div class="language-switch" role="group" :aria-label="t('nav.language')">
             <button
@@ -90,7 +100,7 @@ onBeforeUnmount(() => {
     <div v-show="menuOpen" id="mobile-menu" class="mobile-menu">
       <ul class="container mobile-links">
         <li v-for="link in links" :key="link.href">
-          <a :href="link.href" class="mobile-link" @click="closeMenu()">{{ t(link.key) }}</a>
+          <a :href="link.href" :aria-current="link.current" class="mobile-link" @click="closeMenu()">{{ t(link.key) }}</a>
         </li>
         <li>
           <a :href="cvUrl" :download="cvFilename" class="mobile-link mobile-cv" @click="closeMenu()">{{ t("nav.cv") }}</a>
@@ -149,6 +159,7 @@ onBeforeUnmount(() => {
   transition: var(--transition-smooth);
 }
 
+.nav-link[aria-current],
 .nav-link:hover {
   color: var(--text-primary);
 }

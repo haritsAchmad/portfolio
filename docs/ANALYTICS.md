@@ -130,7 +130,7 @@ ORDER BY page_views DESC, path
 LIMIT 20;
 ```
 
-Portfolio ini adalah satu halaman (bagian seperti `#projects` adalah anchor, bukan halaman), jadi hampir semua baris akan berada di path `/`.
+Portfolio ini punya dua halaman: `/` dan `/projects/` (bagian seperti `#services` adalah anchor, bukan halaman). Di footer, membuka keduanya dalam 30 menit dihitung satu kunjungan.
 
 ### Query 5 — Sumber pengunjung (referrer)
 

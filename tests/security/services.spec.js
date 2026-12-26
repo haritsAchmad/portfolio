@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { processSteps, services } from '../../src/data/services.js'
-import { projects } from '../../src/data/projects.js'
+import { featuredProjects, projects } from '../../src/data/projects.js'
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, mailtoUrl, whatsappUrl } from '../../src/contactLinks.js'
 
 const annotate = (testInfo, values) => {
@@ -59,29 +59,17 @@ test('services render in English and Indonesian with evidence labels', async ({ 
   await expect(section).not.toContainText(/Web Application Development|What this covers|Related experience/)
 })
 
-test('evidence links reveal and focus the project card even when a filter hides it', async ({ page }, testInfo) => {
-  annotate(testInfo, { endpoint: 'Service evidence -> #project-<id>', expected: 'Filter reset, card in view and focused', risk: 'Low — broken in-page navigation', root_cause: 'Anchor target not rendered under the active filter' })
-  // With CSS smooth scrolling, Firefox sometimes received the filter click while
-  // the button was still scrolling into view (2 of 3 runs). Reduced motion
-  // disables smooth scrolling and also exercises that branch of showProject.
-  await page.emulateMedia({ reducedMotion: 'reduce' })
+test('evidence links open the projects page at the focused card', async ({ page }) => {
   await page.goto('/')
-  // Hide the business-systems projects first.
-  await page.locator('#projects').getByRole('button', { name: 'AI Experiments' }).click()
-  await expect(page.locator('#project-7')).toHaveCount(0)
+  // Every evidence link points at a card that exists on the projects page.
+  const targets = await page.locator('#services .evidence-link').evaluateAll(links => links.map(link => link.getAttribute('href')))
+  expect(targets.length).toBeGreaterThan(0)
+  for (const target of targets) expect(projects.map(project => `/projects/#project-${project.id}`)).toContain(target)
 
   await page.locator('[data-service="web-development"]').getByRole('link', { name: 'SI Inventaris SBRC IPB' }).click()
-  const card = page.locator('#project-7')
-  await expect(card).toBeVisible()
-  await expect(card).toBeFocused()
-  await expect(card).toBeInViewport()
-  await expect(page).toHaveURL(/#project-7$/)
-  await expect(page.locator('#projects').getByRole('button', { name: 'All Projects' })).toHaveAttribute('aria-pressed', 'true')
-
-  // Every evidence link points at a card that exists on the page.
-  const targets = await page.locator('#services a[href^="#project-"]').evaluateAll(links => links.map(link => link.getAttribute('href')))
-  expect(targets.length).toBeGreaterThan(0)
-  for (const target of new Set(targets)) await expect(page.locator(target)).toHaveCount(1)
+  await expect(page).toHaveURL(/\/projects\/#project-7$/)
+  await expect(page.locator('#project-7')).toBeFocused()
+  await expect(page.locator('#project-7')).toBeInViewport()
 })
 
 test('process explains individual agreements without fixed prices or guarantees', async ({ page }) => {
@@ -165,7 +153,7 @@ test('contact options are reachable from the keyboard and large enough to tap', 
 test('hero offers work and services while keeping CV and GitHub', async ({ page }) => {
   await page.goto('/')
   const hero = page.locator('#hero')
-  await expect(hero).toContainText('Open to full-time roles & freelance projects')
+  await expect(hero).toContainText('Open to freelance projects')
   await expect(hero.getByRole('link', { name: 'View My Work' })).toHaveAttribute('href', '#projects')
   await expect(hero.getByRole('link', { name: 'Explore IT Services' })).toHaveAttribute('href', '#services')
   await expect(hero.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute('download', /\.pdf$/)
@@ -175,14 +163,17 @@ test('hero offers work and services while keeping CV and GitHub', async ({ page 
   await expect(page.locator('#services')).toBeInViewport()
 
   await switchLanguage(page, 'ID')
-  await expect(hero).toContainText('Terbuka untuk posisi full-time & proyek freelance')
+  await expect(hero).toContainText('Terbuka untuk proyek freelance')
   await expect(hero.getByRole('link', { name: 'Jelajahi Layanan IT' })).toHaveAttribute('href', '#services')
 })
 
 test('public pages do not reveal exact legacy versions of former employer systems', async ({ page }) => {
   await page.goto('/')
+  await expect(page.locator('#projects .project-card')).toHaveCount(featuredProjects.length)
+  const home = await page.locator('body').innerText()
+  await page.goto('/projects/')
   await expect(page.locator('#projects .project-card')).toHaveCount(projects.length)
-  const text = await page.locator('body').innerText()
+  const text = home + await page.locator('body').innerText()
   expect(text).not.toMatch(/PHP 5\.3|PostgreSQL 8\.3|Symfony 1\b|compatible with PHP 7\.4/)
   await expect(page.locator('#project-5')).toContainText('Source code confidential')
 })
@@ -257,7 +248,7 @@ test('page metadata and heading outline describe the personal portfolio', async 
   await expect(page).toHaveTitle('Harits Achmad Fauzan | Software Developer')
   const description = await page.locator('meta[name="description"]').getAttribute('content')
   expect(description).toContain('Harits Achmad Fauzan')
-  expect(description).toContain('Open to full-time roles and independent IT projects')
+  expect(description).toContain('Open to freelance IT projects')
   expect(description).not.toMatch(/agency|company|berpengalaman/i)
 
   const levels = await page.locator('h1, h2, h3, h4, h5, h6').evaluateAll(headings =>

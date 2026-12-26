@@ -249,8 +249,8 @@ test.describe('test build credentials', () => {
 
 test('text fields show the shared keyboard focus outline', async ({ page }, testInfo) => {
   annotate(testInfo, { endpoint: 'GET /#contact', expected: '3px outline on focused inputs and textarea', risk: 'Low — keyboard users lose their place', root_cause: 'Component outline reset overriding :focus-visible' })
-  await page.goto('/#contact')
   await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/#contact')
   const outline = locator => locator.evaluate(element => {
     const style = getComputedStyle(element)
     return { style: style.outlineStyle, width: style.outlineWidth, color: style.outlineColor }

@@ -7,12 +7,12 @@ const META = {
   en: {
     lang: 'en',
     title: 'Harits Achmad Fauzan | Software Developer',
-    description: 'Harits Achmad Fauzan is a software developer who builds and maintains internal web applications, REST APIs, and database workflows with Go, PHP, and PostgreSQL. Open to full-time roles and independent IT projects.',
+    description: 'Harits Achmad Fauzan is a software developer who builds and maintains internal web applications, REST APIs, and database workflows with Go, PHP, and PostgreSQL. Open to freelance IT projects.',
   },
   id: {
     lang: 'id',
     title: 'Harits Achmad Fauzan | Pengembang Perangkat Lunak',
-    description: 'Harits Achmad Fauzan adalah pengembang perangkat lunak yang membangun dan memelihara aplikasi web internal, REST API, dan alur kerja database dengan Go, PHP, dan PostgreSQL. Terbuka untuk posisi full-time dan proyek IT independen.',
+    description: 'Harits Achmad Fauzan adalah pengembang perangkat lunak yang membangun dan memelihara aplikasi web internal, REST API, dan alur kerja database dengan Go, PHP, dan PostgreSQL. Terbuka untuk proyek IT freelance.',
   },
 }
 
@@ -72,7 +72,7 @@ test('canonical, Open Graph, and Twitter metadata are present and consistent', a
   await expect(tw('title')).toHaveAttribute('content', META.en.title)
   for (const locator of [og('description'), tw('description')]) {
     await expect(locator).toHaveCount(1)
-    await expect(locator).toHaveAttribute('content', /Open to full-time roles and independent IT projects\.$/)
+    await expect(locator).toHaveAttribute('content', /Open to freelance IT projects\.$/)
   }
 
   // A preview image is added only when an approved asset exists; if one is
@@ -137,7 +137,7 @@ test('robots.txt allows the public page and points to the sitemap', async ({ req
   expect(lines.filter(line => line.startsWith('Disallow:'))).toEqual(['Disallow: /api/'])
 })
 
-test('sitemap.xml lists only the canonical page', async ({ page, request }) => {
+test('sitemap.xml lists only the canonical pages', async ({ page, request }) => {
   const response = await request.get('/sitemap.xml')
   expect(response.status()).toBe(200)
   const xml = await response.text()
@@ -151,7 +151,7 @@ test('sitemap.xml lists only the canonical page', async ({ page, request }) => {
       locs: [...doc.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9', 'loc')].map(loc => loc.textContent.trim()),
     }
   }, xml)
-  expect(parsed).toEqual({ error: 0, namespace: 'http://www.sitemaps.org/schemas/sitemap/0.9', root: 'urlset', locs: [SITE] })
+  expect(parsed).toEqual({ error: 0, namespace: 'http://www.sitemaps.org/schemas/sitemap/0.9', root: 'urlset', locs: [SITE, `${SITE}projects/`] })
 })
 
 test('JSON-LD describes only the person and website shown on the page', async ({ page }, testInfo) => {

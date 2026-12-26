@@ -2,10 +2,9 @@
 import { computed } from "vue";
 import { useI18n } from "../i18n";
 import { services } from "../data/services";
-import { projects } from "../data/projects";
+import { PROJECTS_PAGE, projects } from "../data/projects";
 import ContactOptions from "./ContactOptions.vue";
 
-const emit = defineEmits(["show-project"]);
 const { locale, t } = useI18n();
 
 const projectById = new Map(projects.map((project) => [project.id, project]));
@@ -57,10 +56,9 @@ const localizedServices = computed(() =>
           <ul class="service-evidence">
             <li v-for="item in service.evidence" :key="item.id">
               <a
-                :href="`#project-${item.id}`"
+                :href="`${PROJECTS_PAGE}#project-${item.id}`"
                 class="evidence-link"
                 aria-describedby="service-evidence-hint"
-                @click.prevent="emit('show-project', item.id)"
               >{{ item.title }}</a>
               <span class="evidence-kind">{{ item.kind }}</span>
               <span class="evidence-note">{{ item.note }}</span>

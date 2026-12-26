@@ -1,45 +1,19 @@
 <script setup>
-import { ref, computed, nextTick } from "vue";
-import { projects } from "./data/projects";
+import { ref, nextTick } from "vue";
+import { skills } from "./data/profile";
+import { PROJECTS_PAGE, featuredProjects, projects } from "./data/projects";
 import CertificationsSection from "./components/CertificationsSection.vue";
 import Navbar from "./components/Navbar.vue";
 import ExperienceTimeline from "./components/ExperienceTimeline.vue";
-import FooterVisits from "./components/FooterVisits.vue";
 import HeroSection from "./components/HeroSection.vue";
-import ProjectFilter from "./components/ProjectFilter.vue";
-import ProjectCard from "./components/ProjectCard.vue";
+import ProjectGrid from "./components/ProjectGrid.vue";
+import SiteFooter from "./components/SiteFooter.vue";
 import ServicesSection from "./components/ServicesSection.vue";
 import ProcessSection from "./components/ProcessSection.vue";
 import ContactOptions from "./components/ContactOptions.vue";
 import { useI18n } from "./i18n";
 
 const { locale, t } = useI18n();
-
-const activeFilter = ref("all");
-
-const filteredProjects = computed(() => {
-  const localizedProjects = projects.map((project) =>
-    locale.value === "en" && project.en ? { ...project, ...project.en } : project
-  );
-  if (activeFilter.value === "all") return localizedProjects;
-  return localizedProjects.filter((project) => project.category === activeFilter.value);
-});
-
-const handleFilterChange = (newFilter) => {
-  activeFilter.value = newFilter;
-};
-
-// Service evidence links: make sure the card is rendered, then move to it.
-const showProject = async (id) => {
-  activeFilter.value = "all";
-  await nextTick();
-  const card = document.getElementById(`project-${id}`);
-  if (!card) return;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-  card.focus({ preventScroll: true });
-  history.replaceState(null, "", `#project-${id}`);
-};
 
 const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
@@ -194,52 +168,10 @@ const submitForm = async () => {
 
             <h4 class="skills-title">{{ t("about.skills") }}</h4>
             <div class="skills-categories">
-              <div class="skill-group">
-                <span class="skill-group-name">Backend</span>
+              <div v-for="group in skills" :key="group.name.en" class="skill-group">
+                <span class="skill-group-name">{{ group.name[locale] }}</span>
                 <div class="skill-tags">
-                  <span class="skill-tag">Go</span>
-                  <span class="skill-tag">Gin</span>
-                  <span class="skill-tag">PHP</span>
-                  <span class="skill-tag">Symfony</span>
-                  <span class="skill-tag">Laravel / Lumen</span>
-                  <span class="skill-tag">REST API</span>
-                  <span class="skill-tag">SQL</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <span class="skill-group-name">Frontend</span>
-                <div class="skill-tags">
-                  <span class="skill-tag">Nuxt</span>
-                  <span class="skill-tag">Vue.js</span>
-                  <span class="skill-tag">Angular</span>
-                  <span class="skill-tag">JavaScript</span>
-                  <span class="skill-tag">TypeScript</span>
-                  <span class="skill-tag">Tailwind CSS</span>
-                  <span class="skill-tag">HTML / CSS</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <span class="skill-group-name">Database & Tools</span>
-                <div class="skill-tags">
-                  <span class="skill-tag">PostgreSQL</span>
-                  <span class="skill-tag">MySQL / MariaDB</span>
-                  <span class="skill-tag">Git</span>
-                  <span class="skill-tag">Postman</span>
-                  <span class="skill-tag">Docker ({{ t("about.learning") }})</span>
-                  <span class="skill-tag">Ollama</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <span class="skill-group-name">Engineering Concepts</span>
-                <div class="skill-tags">
-                  <span class="skill-tag">MVC</span>
-                  <span class="skill-tag">RBAC</span>
-                  <span class="skill-tag">Repository Pattern</span>
-                  <span class="skill-tag">Clean Architecture</span>
-                  <span class="skill-tag">AI-assisted Development</span>
+                  <span v-for="item in group.items" :key="item.en ?? item" class="skill-tag">{{ item[locale] ?? item }}</span>
                 </div>
               </div>
             </div>
@@ -256,27 +188,17 @@ const submitForm = async () => {
       <div class="container animate-fade-in">
         <h2 class="section-title">{{ t("projects.title") }}</h2>
         <p class="section-subtitle">
-          {{ t("projects.subtitle") }}
+          {{ t("projects.featured") }}
         </p>
 
-        <ProjectFilter
-          :active-filter="activeFilter"
-          @change-filter="handleFilterChange"
-        />
-
-        <transition-group name="project-grid" tag="div" class="projects-grid">
-          <div
-            v-for="project in filteredProjects"
-            :key="project.id"
-            class="grid-item"
-          >
-            <ProjectCard :project="project" />
-          </div>
-        </transition-group>
+        <ProjectGrid :projects="featuredProjects" />
+        <p class="projects-more">
+          <a :href="PROJECTS_PAGE" class="projects-more-link">{{ t("projects.seeAll") }} ({{ projects.length }})</a>
+        </p>
       </div>
     </section>
 
-    <ServicesSection @show-project="showProject" />
+    <ServicesSection />
     <ProcessSection />
 
     <section id="contact" class="section contact-section">
@@ -360,48 +282,11 @@ const submitForm = async () => {
     </section>
     </main>
 
-    <footer class="footer">
-      <FooterVisits class="container" />
-      <div class="container footer-content">
-        <p>&copy; 2026 Harits.Dev. {{ t("footer.rights") }}</p>
-        <nav class="footer-links" :aria-label="t('footer.links')">
-          <a href="https://github.com/haritsAchmad" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/harits-achmad-fauzan-815b5926b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="mailto:harits.achmad2003@gmail.com">Email</a>
-        </nav>
-        <p>{{ t("footer.built") }}</p>
-      </div>
-      <details id="privacy" class="container privacy-notice">
-        <summary>{{ t("privacy.title") }}</summary>
-        <p>{{ t("privacy.analytics") }}</p>
-        <p>{{ t("privacy.form") }}</p>
-        <p>{{ t("privacy.providers") }}</p>
-        <p>{{ t("privacy.retention") }}</p>
-      </details>
-    </footer>
+    <SiteFooter />
   </div>
 </template>
 
 <style>
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
-  align-items: stretch;
-}
-
-.project-grid-enter-active,
-.project-grid-leave-active,
-.project-grid-move {
-  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.project-grid-enter-from,
-.project-grid-leave-to {
-  opacity: 0;
-  transform: translateY(20px) scale(0.97);
-}
-
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
@@ -510,6 +395,18 @@ const submitForm = async () => {
 .job-details li { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; position: relative; padding-left: 0.85rem; }
 .job-details li::before { content: "•"; position: absolute; left: 0; color: var(--text-muted); }
 
+.projects-more { margin-top: 2.5rem; text-align: center; }
+.projects-more-link {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  background: var(--color-modern);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.projects-more-link:hover { transform: translateY(-1px); }
+
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
@@ -590,20 +487,10 @@ const submitForm = async () => {
 .success-message { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; padding: 2rem 0; }
 .success-icon { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(16, 185, 129, 0.1); color: var(--color-public); font-size: 1.5rem; margin-bottom: 1.25rem; }
 .success-desc { font-size: 0.9rem; color: var(--text-secondary); }
-.footer { border-top: 1px solid var(--border-glass); padding: 2rem 0; background: var(--footer-bg); }
-.footer-content { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; color: var(--text-muted); font-size: 0.85rem; }
-.footer-links { display: flex; gap: 1.25rem; }
-.footer-links a { color: var(--text-secondary); text-decoration: none; }
-.footer-links a:hover { color: var(--text-primary); text-decoration: underline; }
-.privacy-notice { margin-top: 1.25rem; color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; }
-.privacy-notice summary { cursor: pointer; color: var(--text-secondary); font-weight: 600; width: fit-content; }
-.privacy-notice p { margin-top: 0.6rem; max-width: 760px; }
 
 @media (max-width: 868px) {
   .about-grid,
   .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-  .projects-grid { grid-template-columns: 1fr; }
-  .footer-content { flex-direction: column; align-items: center; text-align: center; }
 }
 
 @media (max-width: 520px) {
