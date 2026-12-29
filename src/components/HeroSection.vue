@@ -61,14 +61,6 @@ const { cvUrl, cvFilename } = useCv();
   grid-template-columns: minmax(0, 1fr) 400px;
   gap: 4rem;
   align-items: center;
-  animation: hero-in 400ms var(--ease);
-}
-
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
 }
 
 .hero-title {

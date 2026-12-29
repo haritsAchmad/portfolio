@@ -25,7 +25,7 @@ const messages = {
     },
     hero: {
       badge: "Open to freelance projects",
-      title: "I build office systems for HR, recruitment and inventory",
+      title: "I build office systems for HR, Recruitment, and Inventory",
       intro: "Backend and web development with Go, PHP, Nuxt, Vue and PostgreSQL, from new internal tools to older applications that still need care.",
       job: "Software developer",
       card: { place: "Based in", education: "Education", degree: "Applied Computer Science, IPB University", certified: "Certified", status: "Status", files: "Files" },
@@ -129,7 +129,7 @@ const messages = {
     },
     hero: {
       badge: "Terbuka untuk proyek freelance",
-      title: "Saya membangun sistem kantor untuk SDM, rekrutmen, dan inventaris",
+      title: "Saya membangun sistem kantor untuk SDM, Rekrutmen, dan Inventaris",
       intro: "Pengembangan backend dan web dengan Go, PHP, Nuxt, Vue, dan PostgreSQL, dari aplikasi internal baru sampai aplikasi lama yang masih perlu dirawat.",
       job: "Software developer",
       card: { place: "Domisili", education: "Pendidikan", degree: "Sarjana Terapan Ilmu Komputer, IPB University", certified: "Sertifikasi", status: "Status", files: "Berkas" },
