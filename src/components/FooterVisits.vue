@@ -52,15 +52,15 @@ onMounted(async () => {
 .visits {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.85rem;
+  align-items: flex-start;
+  gap: 0.75rem;
   margin-bottom: 1.75rem;
   font-size: 0.85rem;
   color: var(--text-secondary);
-  text-align: center;
 }
 
 .visits strong {
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -84,13 +84,12 @@ onMounted(async () => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-public);
+  background: var(--positive);
 }
 
 .visits-countries {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.5rem 1.25rem;
   list-style: none;
 }
@@ -103,7 +102,7 @@ onMounted(async () => {
 
 .visits-countries img {
   border-radius: 2px;
-  box-shadow: 0 0 0 1px var(--border-strong);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .visits-last,

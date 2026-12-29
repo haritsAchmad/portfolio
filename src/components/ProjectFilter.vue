@@ -42,40 +42,31 @@ const filters = computed(() => [
 .filter-container {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-bottom: 3rem;
-  padding: 0.35rem;
-  background: var(--surface-soft);
-  border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  max-width: fit-content;
-  margin-left: auto;
-  margin-right: auto;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
 }
 
 .filter-btn {
-  background: transparent;
-  border: none;
-  padding: 0.6rem 1.2rem;
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
   border-radius: 8px;
+  background: transparent;
   color: var(--text-secondary);
-  font-family: var(--font-main);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font: inherit;
+  font-size: 0.875rem;
   cursor: pointer;
-  transition: var(--transition-smooth);
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
 
 .filter-btn:hover {
   color: var(--text-primary);
-  background: var(--surface-soft);
+  background: var(--bg-hover);
 }
 
 .filter-btn.active {
-  color: var(--text-primary);
-  background: var(--bg-secondary);
-  box-shadow: 0 2px 8px var(--shadow-strong);
-  border: 1px solid var(--border-glass);
+  color: var(--bg-primary);
+  background: var(--text-primary);
+  border-color: var(--text-primary);
 }
 </style>

@@ -4,7 +4,7 @@ import { readPreference, savePreference } from "./preferences";
 // The inline script in index.html sets data-theme before the first paint and
 // reads the same key. No stored value means "follow the device".
 export const THEME_KEY = "portfolio_theme";
-const THEME_COLORS = { dark: "#0b0f19", light: "#f8fafc" };
+const THEME_COLORS = { dark: "#161513", light: "#f7f4ee" };
 
 const deviceIsLight = window.matchMedia("(prefers-color-scheme: light)");
 const validTheme = (value) => (value === "light" || value === "dark" ? value : null);

@@ -23,25 +23,19 @@ const localized = computed(() =>
 
 <style scoped>
 .projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
-  align-items: stretch;
+  border-bottom: 1px solid var(--line);
 }
 
-.project-grid-enter-active,
-.project-grid-leave-active,
-.project-grid-move {
-  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+.project-grid-enter-active {
+  transition: opacity 180ms var(--ease);
 }
 
-.project-grid-enter-from,
-.project-grid-leave-to {
+.project-grid-enter-from {
   opacity: 0;
-  transform: translateY(20px) scale(0.97);
 }
 
-@media (max-width: 868px) {
-  .projects-grid { grid-template-columns: 1fr; }
+/* Filtered-out rows go at once, so the list does not jump twice. */
+.project-grid-leave-active {
+  display: none;
 }
 </style>

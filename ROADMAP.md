@@ -21,3 +21,4 @@
 - [x] Sertifikat pelatihan BSSN (26 Desember 2026).
 - [x] Halaman semua proyek di `/projects/`, beranda hanya pilihan (26 Desember 2026).
 - [x] CV ATS dua bahasa dari data situs (26 Desember 2026).
+- [x] Tampilan bergaya berkas kantor: warna kertas, aksen merah pas foto, proyek sebagai daftar (29 Desember 2026).

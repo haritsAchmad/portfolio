@@ -9,7 +9,7 @@ dan tidak termasuk lisensi MIT.
 Setiap kali menambah library, font, ikon, atau gambar dari pihak lain,
 tambahkan juga ke file ini di PR yang sama.
 
-Terakhir diperiksa: 26 Desember 2026.
+Terakhir diperiksa: 29 Desember 2026.
 
 ## Library (ikut di hasil build)
 
@@ -27,9 +27,10 @@ hasil build.
 
 ## Font
 
-- **[Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans)**
-  oleh Tokotype -- [SIL Open Font License 1.1](https://openfontlicense.org/),
-  dimuat dari Google Fonts.
+- **[IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans)** dan
+  **[IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)** oleh
+  IBM -- [SIL Open Font License 1.1](https://openfontlicense.org/), dimuat
+  dari Google Fonts.
 
 ## Layanan
 

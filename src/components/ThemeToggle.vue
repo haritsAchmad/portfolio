@@ -14,7 +14,7 @@ const { theme, toggleTheme } = useTheme();
     :title="theme === 'dark' ? t('nav.themeLight') : t('nav.themeDark')"
     @click="toggleTheme"
   >
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <template v-if="theme === 'dark'">
         <circle cx="12" cy="12" r="4" />
         <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
@@ -32,15 +32,15 @@ const { theme, toggleTheme } = useTheme();
   width: 36px;
   height: 36px;
   flex: none;
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--surface-soft);
+  background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
 }
 
 .theme-toggle:hover {
   color: var(--text-primary);
-  background: var(--surface-hover);
+  background: var(--bg-hover);
 }
 </style>

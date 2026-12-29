@@ -19,7 +19,7 @@ const hintId = (name) => `${props.idPrefix}-${name}-hint`;
     <div class="contact-option">
       <a
         :href="whatsappHref"
-        class="option-btn option-primary"
+        class="btn btn-primary"
         target="_blank"
         rel="noopener noreferrer"
         data-contact="whatsapp"
@@ -31,7 +31,7 @@ const hintId = (name) => `${props.idPrefix}-${name}-hint`;
       <p :id="hintId('whatsapp')" class="option-hint">{{ t("contactOptions.whatsappHint") }}</p>
     </div>
     <div class="contact-option">
-      <a :href="emailHref" class="option-btn option-secondary" data-contact="email" :aria-describedby="hintId('email')">
+      <a :href="emailHref" class="btn btn-secondary" data-contact="email" :aria-describedby="hintId('email')">
         {{ t("contactOptions.email") }}
       </a>
       <p :id="hintId('email')" class="option-hint">{{ t("contactOptions.emailHint") }}</p>
@@ -42,7 +42,7 @@ const hintId = (name) => `${props.idPrefix}-${name}-hint`;
 <style scoped>
 .contact-options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 1rem;
 }
 
@@ -52,45 +52,9 @@ const hintId = (name) => `${props.idPrefix}-${name}-hint`;
   gap: 0.5rem;
 }
 
-.option-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.75rem 1.25rem;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
-  transition: var(--transition-smooth);
-}
-
-.option-primary {
-  background-color: var(--color-modern);
-  color: #fff;
-  border: 1px solid var(--color-modern);
-  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
-}
-
-.option-secondary {
-  background-color: var(--surface-soft);
-  color: var(--text-primary);
-  border: 1px solid var(--border-glass);
-}
-
-.option-btn:hover {
-  transform: translateY(-2px);
-}
-
-.option-secondary:hover {
-  background-color: var(--surface-hover);
-}
-
 .option-hint {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
   color: var(--text-muted);
-  line-height: 1.5;
 }
 </style>

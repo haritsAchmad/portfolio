@@ -61,11 +61,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <nav class="navbar glass" :aria-label="t('nav.main')">
+  <nav class="navbar" :aria-label="t('nav.main')">
     <div class="container nav-container">
       <div class="nav-brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-text">Harits.Dev</span>
+        Harits<span class="brand-rest"> Achmad Fauzan</span>
       </div>
       <div class="nav-links">
         <a v-for="link in links" :key="link.href" :href="link.href" :aria-current="link.current" class="nav-link">{{ t(link.key) }}</a>
@@ -83,7 +82,7 @@ onBeforeUnmount(() => {
           </div>
           <ThemeToggle />
         </div>
-        <a :href="cvUrl" :download="cvFilename" class="btn-cv glass">{{ t("nav.cv") }}</a>
+        <a :href="cvUrl" :download="cvFilename" class="btn-cv">{{ t("nav.cv") }}</a>
         <button
           ref="menuButton"
           type="button"
@@ -117,32 +116,20 @@ onBeforeUnmount(() => {
   left: 0;
   width: 100%;
   z-index: 100;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--border-glass);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-primary);
 }
 
 .nav-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-height: 64px;
 }
 
 .nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-}
-
-.brand-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-modern);
-  box-shadow: 0 0 12px var(--color-modern);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .nav-links {
@@ -154,9 +141,8 @@ onBeforeUnmount(() => {
 .nav-link {
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: var(--transition-smooth);
+  font-size: 0.875rem;
+  transition: color 150ms var(--ease);
 }
 
 .nav-link[aria-current],
@@ -167,22 +153,19 @@ onBeforeUnmount(() => {
 .btn-cv {
   display: inline-flex;
   align-items: center;
-  padding: 0.45rem 1rem;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
+  height: 36px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-size: 0.875rem;
   color: var(--text-primary);
   text-decoration: none;
-  border: 1px solid var(--border-strong);
-  transition: var(--transition-smooth);
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease);
 }
 
 .btn-cv:hover {
-  color: #fff;
-  background: var(--color-modern);
-  border-color: var(--color-modern);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-  transform: translateY(-1px);
+  background: var(--bg-hover);
 }
 
 .nav-preferences {
@@ -195,23 +178,22 @@ onBeforeUnmount(() => {
   display: flex;
   height: 36px;
   padding: 3px;
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--surface-soft);
 }
 
 .language-switch button {
   border: 0;
   border-radius: 5px;
-  min-width: 34px;
+  min-width: 32px;
   padding: 0 0.5rem;
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: color 180ms ease, background-color 180ms ease;
+  transition: color 150ms var(--ease), background-color 150ms var(--ease);
 }
 
 .language-switch button:hover {
@@ -219,8 +201,8 @@ onBeforeUnmount(() => {
 }
 
 .language-switch button.active {
-  color: #fff;
-  background: var(--color-modern);
+  color: var(--text-primary);
+  background: var(--bg-hover);
 }
 
 .menu-toggle {
@@ -229,9 +211,9 @@ onBeforeUnmount(() => {
   height: 44px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--surface-soft);
+  background: transparent;
   cursor: pointer;
 }
 
@@ -241,9 +223,8 @@ onBeforeUnmount(() => {
   display: block;
   width: 18px;
   height: 2px;
-  border-radius: 2px;
   background: var(--text-primary);
-  transition: transform 180ms ease, background-color 180ms ease;
+  transition: transform 180ms var(--ease), background-color 180ms var(--ease);
 }
 
 .menu-icon {
@@ -264,14 +245,11 @@ onBeforeUnmount(() => {
 .menu-icon.open::after { transform: translateY(-6px) rotate(-45deg); }
 
 .mobile-menu {
-  border-top: 1px solid var(--border-glass);
-  margin-top: 0.85rem;
+  border-top: 1px solid var(--line);
 }
 
 .mobile-links {
   list-style: none;
-  display: flex;
-  flex-direction: column;
   padding-top: 0.5rem;
   padding-bottom: 0.75rem;
 }
@@ -281,8 +259,7 @@ onBeforeUnmount(() => {
   padding: 0.75rem 0;
   color: var(--text-secondary);
   text-decoration: none;
-  font-weight: 600;
-  border-bottom: 1px solid var(--border-glass);
+  border-bottom: 1px solid var(--line);
 }
 
 .mobile-link:hover {
@@ -294,12 +271,18 @@ onBeforeUnmount(() => {
   color: var(--text-primary);
 }
 
+@media (max-width: 1080px) {
+  .brand-rest {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .nav-links {
     gap: 0.75rem;
   }
   .btn-cv {
-    display: none; /* Hide on mobile navbar, hero will show it */
+    display: none; /* The mobile menu and the hero have it. */
   }
   .nav-link {
     display: none;

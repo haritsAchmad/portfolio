@@ -70,6 +70,7 @@ test('evidence links open the projects page at the focused card', async ({ page 
   await expect(page).toHaveURL(/\/projects\/#project-7$/)
   await expect(page.locator('#project-7')).toBeFocused()
   await expect(page.locator('#project-7')).toBeInViewport()
+  await expect(page.locator('#project-7 .features-list')).toBeVisible()
 })
 
 test('process explains individual agreements without fixed prices or guarantees', async ({ page }) => {
@@ -170,10 +171,10 @@ test('hero offers work and services while keeping CV and GitHub', async ({ page 
 test('public pages do not reveal exact legacy versions of former employer systems', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('#projects .project-card')).toHaveCount(featuredProjects.length)
-  const home = await page.locator('body').innerText()
+  const home = await page.locator('body').textContent()
   await page.goto('/projects/')
   await expect(page.locator('#projects .project-card')).toHaveCount(projects.length)
-  const text = home + await page.locator('body').innerText()
+  const text = home + await page.locator('body').textContent()
   expect(text).not.toMatch(/PHP 5\.3|PostgreSQL 8\.3|Symfony 1\b|compatible with PHP 7\.4/)
   await expect(page.locator('#project-5')).toContainText('Source code confidential')
 })

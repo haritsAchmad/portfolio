@@ -19,6 +19,7 @@ const showLinkedProject = async () => {
   activeFilter.value = "all";
   await nextTick();
   const card = document.getElementById(window.location.hash.slice(1));
+  card?.querySelector("details")?.setAttribute("open", "");
   card?.scrollIntoView({ block: "start" });
   card?.focus({ preventScroll: true });
 };
@@ -30,9 +31,6 @@ onMounted(() => {
 
 <template>
   <div class="app-wrapper">
-    <div class="glow-orb orb-left"></div>
-    <div class="glow-orb orb-right"></div>
-
     <a href="#main-content" class="skip-link">{{ t("nav.skip") }}</a>
     <Navbar page="projects" />
     <main id="main-content" tabindex="-1">
@@ -51,13 +49,13 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.projects-page { padding-top: 7.5rem; }
+.projects-page { padding-top: 7rem; }
 .projects-back {
   display: inline-block;
   margin-bottom: 1.5rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
-  font-weight: 600;
   text-decoration: none;
 }
-.projects-back:hover { color: var(--text-primary); text-decoration: underline; }
+.projects-back:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 4px; }
 </style>

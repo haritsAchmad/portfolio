@@ -3,7 +3,6 @@
 export const experience = [
   {
     key: "ui-procurement",
-    marker: "ui-marker",
     en: {
       date: "December 1, 2026 - Present",
       role: "Procurement and Logistics Data Officer",
@@ -29,7 +28,6 @@ export const experience = [
   },
   {
     key: "ui-programmer",
-    marker: "ui-marker",
     en: {
       date: "March 2026 - August 31, 2026",
       role: "Web Programmer (Contract, completed)",
@@ -55,7 +53,6 @@ export const experience = [
   },
   {
     key: "ui-intern",
-    marker: "ui-marker",
     en: {
       date: "September 2025 - February 2026",
       role: "Web Programmer Intern",
@@ -79,7 +76,6 @@ export const experience = [
   },
   {
     key: "sig-intern",
-    marker: "sig-marker",
     en: {
       date: "June 2024 - February 2025",
       role: "IT Programmer Intern",
@@ -103,7 +99,6 @@ export const experience = [
   },
   {
     key: "sbrc-intern",
-    marker: "sbrc-marker",
     en: {
       date: "February 2024 - June 2024",
       role: "Web Developer Intern",

@@ -28,16 +28,16 @@ const { t } = useI18n();
 </template>
 
 <style scoped>
-.footer { border-top: 1px solid var(--border-glass); padding: 2rem 0; background: var(--footer-bg); }
+.footer { border-top: 1px solid var(--line); padding: 2rem 0; }
 .footer-content { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; color: var(--text-muted); font-size: 0.85rem; }
 .footer-links { display: flex; gap: 1.25rem; }
 .footer-links a { color: var(--text-secondary); text-decoration: none; }
 .footer-links a:hover { color: var(--text-primary); text-decoration: underline; }
 .privacy-notice { margin-top: 1.25rem; color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; }
-.privacy-notice summary { cursor: pointer; color: var(--text-secondary); font-weight: 600; width: fit-content; }
+.privacy-notice summary { cursor: pointer; color: var(--text-secondary); width: fit-content; }
 .privacy-notice p { margin-top: 0.6rem; max-width: 760px; }
 
 @media (max-width: 868px) {
-  .footer-content { flex-direction: column; align-items: center; text-align: center; }
+  .footer-content { flex-direction: column; }
 }
 </style>

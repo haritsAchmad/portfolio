@@ -1,5 +1,5 @@
 <script setup>
-import { ref, nextTick } from "vue";
+import { computed, ref, nextTick } from "vue";
 import { skills } from "./data/profile";
 import { PROJECTS_PAGE, featuredProjects, projects } from "./data/projects";
 import CertificationsSection from "./components/CertificationsSection.vue";
@@ -14,6 +14,9 @@ import ContactOptions from "./components/ContactOptions.vue";
 import { useI18n } from "./i18n";
 
 const { locale, t } = useI18n();
+const skillGroups = computed(() =>
+  skills.map(({ name, items }) => ({ name: name[locale.value], items: items.map((item) => item[locale.value] ?? item).join(", ") }))
+);
 
 const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
@@ -135,46 +138,53 @@ const submitForm = async () => {
 
 <template>
   <div class="app-wrapper">
-    <div class="glow-orb orb-left"></div>
-    <div class="glow-orb orb-right"></div>
-
     <a href="#main-content" class="skip-link">{{ t("nav.skip") }}</a>
     <Navbar />
     <main id="main-content" tabindex="-1">
     <HeroSection />
 
-    <section id="about" class="section about-section">
-      <div class="container animate-fade-in">
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <h2 class="section-title">{{ t("projects.title") }}</h2>
+        <p class="section-subtitle">
+          {{ t("projects.featured") }}
+        </p>
+
+        <ProjectGrid :projects="featuredProjects" />
+        <p class="projects-more">
+          <a :href="PROJECTS_PAGE" class="btn btn-secondary">{{ t("projects.seeAll") }} ({{ projects.length }})</a>
+        </p>
+      </div>
+    </section>
+
+    <ServicesSection />
+    <ProcessSection />
+
+    <section id="about" class="section">
+      <div class="container">
         <h2 class="section-title">{{ t("about.title") }}</h2>
         <p class="section-subtitle">
           {{ t("about.subtitle") }}
         </p>
 
         <div class="about-grid">
-          <div class="about-bio glass">
+          <div class="about-bio">
             <h3 class="about-card-title">{{ t("about.profile") }}</h3>
             <p class="bio-text">
               {{ t("about.bio") }}
             </p>
 
-            <div class="edu-badge glass">
-              <span class="edu-icon">🎓</span>
-              <div class="edu-info">
-                <span class="edu-uni">IPB University</span>
-                <span class="edu-degree">{{ t("about.degree") }}</span>
-              <span class="edu-date">{{ locale === "en" ? "August 2021 - August 2025 (GPA 3.54)" : "Agustus 2021 - Agustus 2025 (IPK 3.54)" }}</span>
-              </div>
-            </div>
+            <p class="edu-uni">IPB University</p>
+            <p class="edu-degree">{{ t("about.degree") }}</p>
+            <p class="edu-date">{{ locale === "en" ? "August 2021 - August 2025 (GPA 3.54)" : "Agustus 2021 - Agustus 2025 (IPK 3.54)" }}</p>
 
             <h4 class="skills-title">{{ t("about.skills") }}</h4>
-            <div class="skills-categories">
-              <div v-for="group in skills" :key="group.name.en" class="skill-group">
-                <span class="skill-group-name">{{ group.name[locale] }}</span>
-                <div class="skill-tags">
-                  <span v-for="item in group.items" :key="item.en ?? item" class="skill-tag">{{ item[locale] ?? item }}</span>
-                </div>
+            <dl class="skills">
+              <div v-for="group in skillGroups" :key="group.name">
+                <dt class="label">{{ group.name }}</dt>
+                <dd>{{ group.items }}</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
           <ExperienceTimeline />
@@ -184,32 +194,15 @@ const submitForm = async () => {
 
     <CertificationsSection />
 
-    <section id="projects" class="section">
-      <div class="container animate-fade-in">
-        <h2 class="section-title">{{ t("projects.title") }}</h2>
-        <p class="section-subtitle">
-          {{ t("projects.featured") }}
-        </p>
-
-        <ProjectGrid :projects="featuredProjects" />
-        <p class="projects-more">
-          <a :href="PROJECTS_PAGE" class="projects-more-link">{{ t("projects.seeAll") }} ({{ projects.length }})</a>
-        </p>
-      </div>
-    </section>
-
-    <ServicesSection />
-    <ProcessSection />
-
-    <section id="contact" class="section contact-section">
-      <div class="container animate-fade-in">
+    <section id="contact" class="section">
+      <div class="container">
         <h2 class="section-title">{{ t("contact.title") }}</h2>
         <p class="section-subtitle">
           {{ t("contact.subtitle") }}
         </p>
 
         <div class="contact-grid">
-          <div class="contact-info glass">
+          <div class="contact-info">
             <h3 class="info-title">{{ t("contact.heading") }}</h3>
             <p class="info-desc">
               {{ t("contact.description") }}
@@ -217,29 +210,22 @@ const submitForm = async () => {
 
             <ContactOptions id-prefix="contact" class="info-options" />
 
-            <div class="info-details">
-              <div class="info-item">
-                <span class="info-icon">✉</span>
-                <a href="mailto:harits.achmad2003@gmail.com" class="contact-link">harits.achmad2003@gmail.com</a>
+            <dl class="record">
+              <div><dt>{{ t("contact.formEmail") }}</dt><dd><a href="mailto:harits.achmad2003@gmail.com">harits.achmad2003@gmail.com</a></dd></div>
+              <div><dt>{{ t("contact.phone") }}</dt><dd><a href="tel:+6281310083944">+62 813-1008-3944</a></dd></div>
+              <div><dt>{{ t("contact.location") }}</dt><dd>{{ t("contact.place") }}</dd></div>
+              <div>
+                <dt>{{ t("contact.profiles") }}</dt>
+                <dd class="social-links">
+                  <a href="https://github.com/haritsAchmad" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a href="https://www.linkedin.com/in/harits-achmad-fauzan-815b5926b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  <a href="https://www.instagram.com/haritsachmad" target="_blank" rel="noopener noreferrer">Instagram</a>
+                </dd>
               </div>
-              <div class="info-item">
-                <span class="info-icon">📞</span>
-                <a href="tel:+6281310083944" class="contact-link">+62 813-1008-3944</a>
-              </div>
-              <div class="info-item">
-                <span class="info-icon">📍</span>
-                <span class="info-text">{{ locale === "en" ? "Bogor, West Java" : "Bogor, Jawa Barat" }}</span>
-              </div>
-            </div>
-
-            <div class="social-links">
-              <a href="https://github.com/haritsAchmad" target="_blank" rel="noopener noreferrer" class="social-link glass">GitHub</a>
-              <a href="https://www.linkedin.com/in/harits-achmad-fauzan-815b5926b/" target="_blank" rel="noopener noreferrer" class="social-link glass">LinkedIn</a>
-              <a href="https://www.instagram.com/haritsachmad" target="_blank" rel="noopener noreferrer" class="social-link glass">Instagram · @haritsachmad</a>
-            </div>
+            </dl>
           </div>
 
-          <div class="contact-form-container glass">
+          <div class="contact-form-container">
             <form v-if="!formSubmitted" @submit.prevent="submitForm" class="contact-form">
               <input
                 v-model="botcheck"
@@ -252,18 +238,18 @@ const submitForm = async () => {
               />
               <div class="form-group">
                 <label for="name">{{ t("contact.formName") }}</label>
-                <input id="name" ref="firstContactField" v-model="contactForm.name" required maxlength="100" :placeholder="t('contact.namePlaceholder')" class="glass-input" />
+                <input id="name" ref="firstContactField" v-model="contactForm.name" required maxlength="100" :placeholder="t('contact.namePlaceholder')" class="field-input" />
               </div>
               <div class="form-group">
                 <label for="email">{{ t("contact.formEmail") }}</label>
-                <input id="email" v-model="contactForm.email" type="email" required maxlength="254" :placeholder="t('contact.emailPlaceholder')" class="glass-input" />
+                <input id="email" v-model="contactForm.email" type="email" required maxlength="254" :placeholder="t('contact.emailPlaceholder')" class="field-input" />
               </div>
               <div class="form-group">
                 <label for="message">{{ t("contact.formMessage") }}</label>
-                <textarea id="message" v-model="contactForm.message" rows="4" required maxlength="2000" :placeholder="t('contact.messagePlaceholder')" class="glass-input"></textarea>
+                <textarea id="message" v-model="contactForm.message" rows="4" required maxlength="2000" :placeholder="t('contact.messagePlaceholder')" class="field-input"></textarea>
               </div>
               <p v-if="formError" class="form-error" role="alert">{{ t(`contact.errors.${formError}`) }}</p>
-              <button type="submit" class="submit-btn" :disabled="isSending">
+              <button type="submit" class="btn btn-ink" :disabled="isSending">
                 {{ isSending ? t("contact.sending") : t("contact.send") }}
               </button>
             </form>
@@ -287,216 +273,77 @@ const submitForm = async () => {
 </template>
 
 <style>
+/* The hero already ends with space of its own. */
+.projects-section { padding-top: 0; }
+.projects-more { margin-top: 2rem; }
+
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 2.5rem;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 5rem;
   align-items: start;
-  margin-top: 2rem;
 }
-
-.about-bio,
-.about-experience,
-.contact-info,
-.contact-form-container {
-  padding: 2.5rem;
-  border-radius: 24px;
+.about-card-title,
+.info-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.75rem;
 }
-
-.about-card-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border-glass);
-  padding-bottom: 0.75rem;
-  color: var(--text-primary);
-}
-
-.bio-text {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 1.5rem;
-}
-
-.bio-text strong,
-.edu-uni,
-.job-role,
-.info-title,
-.success-title {
-  color: var(--text-primary);
-}
-
-.edu-badge {
-  display: flex;
-  gap: 1rem;
-  padding: 1.25rem;
-  border-radius: 16px;
-  margin-bottom: 2rem;
-  align-items: center;
-}
-
-.edu-icon { font-size: 2rem; }
-.edu-info { display: flex; flex-direction: column; gap: 0.25rem; }
-.edu-uni { font-weight: 700; }
-.edu-degree { font-size: 0.85rem; color: var(--text-secondary); }
-.edu-date { font-size: 0.78rem; color: var(--text-muted); }
-.skills-title { font-size: 1.1rem; margin-bottom: 1rem; }
-.skills-categories { display: flex; flex-direction: column; gap: 1.25rem; }
-.skill-group { display: flex; flex-direction: column; gap: 0.55rem; }
-.skill-group-name {
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-}
-.skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.skill-tag {
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.3rem 0.65rem;
-  background: var(--surface-soft);
-  border: 1px solid var(--border-glass);
-  color: var(--text-secondary);
-  border-radius: 6px;
-}
-
-.timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  border-left: 2px solid var(--border-glass);
-  padding-left: 1.5rem;
-  margin-left: 0.5rem;
-}
-.timeline-item { position: relative; }
-.timeline-marker {
-  position: absolute;
-  left: -29px;
-  top: 4px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--bg-primary);
-  border: 2px solid var(--text-muted);
-}
-.timeline-marker.ui-marker { border-color: var(--color-legacy); box-shadow: 0 0 8px var(--color-legacy); }
-.timeline-marker.sig-marker { border-color: var(--color-modern); box-shadow: 0 0 8px var(--color-modern); }
-.timeline-marker.sbrc-marker { border-color: var(--color-public); box-shadow: 0 0 8px var(--color-public); }
-.timeline-content { display: flex; flex-direction: column; }
-.job-date { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.25rem; }
-.job-role { font-size: 1.15rem; font-weight: 700; }
-.job-company { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); }
-.job-unit { font-size: 0.85rem; color: var(--text-secondary); }
-.job-details { margin-top: 0.75rem; }
-.experience-story { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
-.job-details { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
-.job-details li { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; position: relative; padding-left: 0.85rem; }
-.job-details li::before { content: "•"; position: absolute; left: 0; color: var(--text-muted); }
-
-.projects-more { margin-top: 2.5rem; text-align: center; }
-.projects-more-link {
-  display: inline-block;
-  padding: 0.85rem 1.5rem;
-  border-radius: 8px;
-  background: var(--color-modern);
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-}
-.projects-more-link:hover { transform: translateY(-1px); }
+.bio-text { margin-bottom: 1.5rem; color: var(--text-secondary); }
+.edu-uni { font-weight: 500; }
+.edu-degree { color: var(--text-secondary); }
+.edu-date { font-size: 0.875rem; color: var(--text-muted); }
+.skills-title { margin: 2rem 0 0.75rem; font-size: 1rem; font-weight: 500; }
+.skills > div { padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.skills dd { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.375rem; }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 2.5rem;
-  max-width: 960px;
-  margin: 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4rem;
+  align-items: start;
 }
-.info-title { font-size: 1.5rem; margin-bottom: 1rem; }
-.info-desc { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 2rem; }
+.info-desc { margin-bottom: 1.5rem; color: var(--text-secondary); }
 .info-options { margin-bottom: 2rem; }
-.info-details { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 2rem; }
-.info-item {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  align-items: center;
-  column-gap: 0.75rem;
-  min-height: 28px;
-}
-.info-icon {
-  display: inline-flex;
-  width: 28px;
-  height: 28px;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.15rem;
-  line-height: 1;
-}
-.info-text,
-.contact-link {
-  min-width: 0;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.contact-link:hover { color: var(--color-modern); }
-.social-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.social-link {
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 0.5rem 0.85rem;
-  border-radius: 8px;
-  color: var(--text-secondary);
-}
-.social-link:hover { color: var(--text-primary); background: var(--surface-soft); }
+.social-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 
+.contact-form-container {
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-raised);
+}
 .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
 .contact-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.form-error { color: var(--error-text); font-size: 0.85rem; line-height: 1.5; }
+.form-error { color: var(--error-text); font-size: 0.875rem; }
 .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
-.form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
-.glass-input {
-  background: var(--surface-soft);
-  border: 1px solid var(--border-glass);
-  border-radius: 8px;
+.form-group label { font-size: 0.875rem; }
+.field-input {
   padding: 0.75rem 1rem;
-  color: var(--text-primary);
-  font-family: var(--font-main);
-  font-size: 0.95rem;
-}
-/* No outline reset here: the shared :focus-visible outline in style.css stays visible. */
-.glass-input:focus { border-color: var(--color-modern); box-shadow: 0 0 12px rgba(99, 102, 241, 0.15); }
-.submit-btn {
-  background: var(--color-modern);
-  color: #fff;
-  border: none;
-  padding: 0.85rem;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
-  font-weight: 700;
-  cursor: pointer;
-  margin-top: 0.5rem;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font: inherit;
 }
-.submit-btn:hover { transform: translateY(-1px); }
-.submit-btn:disabled { opacity: 0.65; cursor: wait; }
+.field-input::placeholder { color: var(--text-muted); opacity: 1; }
+textarea.field-input { resize: vertical; }
+/* No outline reset here: the shared :focus-visible outline in style.css stays visible. */
+.field-input:focus { border-color: var(--text-primary); }
+.btn:disabled { opacity: 0.65; cursor: wait; }
 .success-message:focus { outline: none; }
 .success-message:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
-.success-message { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; padding: 2rem 0; }
-.success-icon { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(16, 185, 129, 0.1); color: var(--color-public); font-size: 1.5rem; margin-bottom: 1.25rem; }
-.success-desc { font-size: 0.9rem; color: var(--text-secondary); }
+.success-icon { color: var(--positive); font-size: 1.5rem; }
+.success-title { font-size: 1.25rem; font-weight: 500; }
+.success-desc { margin-top: 0.25rem; color: var(--text-secondary); }
 
-@media (max-width: 868px) {
+@media (max-width: 968px) {
   .about-grid,
-  .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
 }
 
 @media (max-width: 520px) {
-  .about-bio,
-  .about-experience,
-  .contact-info,
-  .contact-form-container { padding: 1.5rem; }
+  .contact-form-container { padding: 1.25rem; }
 }
 </style>

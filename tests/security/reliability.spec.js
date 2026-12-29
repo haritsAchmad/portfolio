@@ -255,7 +255,7 @@ test('text fields show the shared keyboard focus outline', async ({ page }, test
     const style = getComputedStyle(element)
     return { style: style.outlineStyle, width: style.outlineWidth, color: style.outlineColor }
   })
-  const expected = { style: 'solid', width: '3px', color: 'rgb(165, 180, 252)' }
+  const expected = { style: 'solid', width: '3px', color: 'rgb(239, 233, 222)' }
 
   await page.locator('#name').focus()
   expect(await outline(page.locator('#name'))).toEqual(expected)
